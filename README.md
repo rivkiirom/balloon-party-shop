@@ -54,4 +54,8 @@ client/
 2. **שרת:** לפתוח את `server/Server.sln` ב-Visual Studio ולהריץ את פרויקט ה-API (F5). בהרצה הראשונה Visual Studio מוריד לבד את חבילות ה-NuGet. השרת עולה בכתובת `https://localhost:44321`.
 3. **אתר:** לפתוח את `client/index.html` בדפדפן (או עם Live Server ב-VS Code).
 
+## תמונות
+
+צילומי העיצובים ותמונת הרקע מאתר [Pexels](https://www.pexels.com), שמותר להשתמש בתמונות שלו בחינם. הבלונים בחנות והאייקונים הם איורים מקוריים שנוצרו לפרויקט.
+
 </div>
