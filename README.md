@@ -34,7 +34,7 @@
 ## מבנה הפרויקט
 
 ```
-server/Server/
+server/
   Server.sln     פתרון Visual Studio
   API/           Controllers: Customer, Order, Worker
   BLL/           לוגיקה עסקית
@@ -51,7 +51,7 @@ client/
 ## הרצה מקומית
 
 1. **מסד נתונים:** ליצור ב-SQL Server LocalDB מסד בשם `BalloonDesignShopDB` ולהריץ עליו את `client/try.sql`.
-2. **שרת:** לפתוח את `server/Server/Server.sln` ב-Visual Studio ולהריץ את פרויקט ה-API (F5). בהרצה הראשונה Visual Studio מוריד לבד את חבילות ה-NuGet. השרת עולה בכתובת `https://localhost:44321`.
+2. **שרת:** לפתוח את `server/Server.sln` ב-Visual Studio ולהריץ את פרויקט ה-API (F5). בהרצה הראשונה Visual Studio מוריד לבד את חבילות ה-NuGet. השרת עולה בכתובת `https://localhost:44321`.
 3. **אתר:** לפתוח את `client/index.html` בדפדפן (או עם Live Server ב-VS Code).
 
 </div>
