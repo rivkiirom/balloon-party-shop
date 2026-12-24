@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="185" viewBox="0 0 160 185">
+  <rect width="160" height="185" fill="#ffffff"/>
+  <circle cx="80" cy="72" r="66" fill="#ffd35c"/>
+  <g fill="none" stroke="#1d1d1d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="80" cy="62" r="15"/>
+    <path d="M52 110 C52 92 64 85 80 85 C96 85 108 92 108 110"/>
+    <path d="M61 64 C61 38 99 38 99 64"/>
+    <rect x="55" y="58" width="8" height="15" rx="3"/>
+    <rect x="97" y="58" width="8" height="15" rx="3"/>
+    <path d="M101 73 C101 81 94 84 87 83"/>
+    <path d="M80 85 L75 97 L80 106 L85 97 Z"/></g>
+  <text x="80" y="164" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="17" fill="#222222">שירות ברמה גבוהה</text>
+</svg>

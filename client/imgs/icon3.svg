@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="185" viewBox="0 0 160 185">
+  <rect width="160" height="185" fill="#ffffff"/>
+  <circle cx="80" cy="72" r="66" fill="#ffd35c"/>
+  <g fill="none" stroke="#1d1d1d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="52" y="36" width="46" height="70" rx="4"/>
+    <circle cx="75" cy="55" r="8"/>
+    <path d="M63 72 C63 64 87 64 87 72"/>
+    <path d="M62 84 H88 M62 93 H82"/>
+    <path d="M114 50 L96 92 L92 104 L102 96 L120 54 Z"/></g>
+  <text x="80" y="164" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="17" fill="#222222">מאות לקוחות מרוצים</text>
+</svg>

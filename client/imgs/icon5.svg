@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="185" viewBox="0 0 160 185">
+  <rect width="160" height="185" fill="#ffffff"/>
+  <circle cx="80" cy="72" r="66" fill="#ffd35c"/>
+  <g fill="none" stroke="#1d1d1d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="62" y="62" width="38" height="28" rx="2"/>
+    <path d="M100 70 H111 L119 80 V90 H100"/>
+    <circle cx="73" cy="93" r="6" fill="#ffd35c"/>
+    <circle cx="109" cy="93" r="6" fill="#ffd35c"/>
+    <path d="M40 70 H54 M44 79 H56 M40 88 H52"/>
+    <circle cx="80" cy="50" r="15" fill="#ffd35c"/>
+    <path d="M80 50 V41 M80 50 L86 54"/></g>
+  <text x="80" y="164" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="17" fill="#222222">משלוחים מהירים</text>
+</svg>
