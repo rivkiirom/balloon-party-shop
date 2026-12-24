@@ -34,13 +34,13 @@
 ## מבנה הפרויקט
 
 ```
-object/Server/
+server/Server/
   Server.sln     פתרון Visual Studio
   API/           Controllers: Customer, Order, Worker
   BLL/           לוגיקה עסקית
   DAL/           גישה למסד הנתונים (Entity Framework)
   DTO/           אובייקטים להעברת נתונים
-objecthtml/
+client/
   index.html     דף הבית
   *.html         דפי האתר (חנות, הזמנה, ניהול ועוד)
   *.js           פנייה לשרת ולוגיקה בצד הלקוח
@@ -50,8 +50,8 @@ objecthtml/
 
 ## הרצה מקומית
 
-1. **מסד נתונים:** ליצור ב-SQL Server LocalDB מסד בשם `BalloonDesignShopDB` ולהריץ עליו את `objecthtml/try.sql`.
-2. **שרת:** לפתוח את `object/Server/Server.sln` ב-Visual Studio ולהריץ את פרויקט ה-API (F5). בהרצה הראשונה Visual Studio מוריד לבד את חבילות ה-NuGet. השרת עולה בכתובת `https://localhost:44321`.
-3. **אתר:** לפתוח את `objecthtml/index.html` בדפדפן (או עם Live Server ב-VS Code).
+1. **מסד נתונים:** ליצור ב-SQL Server LocalDB מסד בשם `BalloonDesignShopDB` ולהריץ עליו את `client/try.sql`.
+2. **שרת:** לפתוח את `server/Server/Server.sln` ב-Visual Studio ולהריץ את פרויקט ה-API (F5). בהרצה הראשונה Visual Studio מוריד לבד את חבילות ה-NuGet. השרת עולה בכתובת `https://localhost:44321`.
+3. **אתר:** לפתוח את `client/index.html` בדפדפן (או עם Live Server ב-VS Code).
 
 </div>
