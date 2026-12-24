@@ -6,7 +6,7 @@ CREATE TABLE [dbo].[Person] (
     [Phone]     NVARCHAR (50) NOT NULL,
     [Address]   NVARCHAR (50) NOT NULL,
     [City]      NVARCHAR (50) NOT NULL,
-    [Password]  NVARCHAR (9)  NOT NULL,
+    [Password]  NVARCHAR (200) NOT NULL,
 );
 CREATE TABLE [dbo].[Worker] (
     [Id]           INT           IDENTITY (1, 1) NOT NULL,

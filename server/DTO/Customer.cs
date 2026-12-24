@@ -89,7 +89,7 @@ namespace DTO
             Phone = person.Phone,
             Address = person.Address,
             City = person.City,
-            Password = person.Password,
+            Password = null, //לא מחזירים סיסמה ללקוח
             birthDate=customer.BirthDate,
             BirthDate = customer.BirthDate,
             ClubNumber=customer.ClubNumber,           

@@ -15,17 +15,20 @@ namespace API.Controllers
     public class WorkerController : ApiController
     {
         //להכנסת פרטי עובד
-        [Route("GetAddNewWorker/{id}/{firstName}/{lastName}/{phone}/{address}/{city}/{password}/{gmail}/{role}")]
-        public int GetAddNewWorker( string id,string firstName, string lastName,  string phone,
-           string address, string city, string password,string gmail,  string role)
+        [HttpPost]
+        [Route("AddNewWorker")]
+        public int AddNewWorker([FromBody] DTO.Worker worker)
         {
-            return UserBL.AddNewWorker(new Worker(id, firstName, lastName, phone, address, city, password, gmail, role));
+            return UserBL.AddNewWorker(worker);
         }
-        //בדיקה האם המשתמש קיים אם הוא מנהל או עובד  
-        [Route("GetWorker/{password}/{firstName}/{lastName}")]
-        public string GetWorker(string password, string firstName, string lastName)
+        //בדיקה האם המשתמש קיים אם הוא מנהל או עובד
+        [HttpPost]
+        [Route("Login")]
+        public string Login([FromBody] DTO.Person login)
         {
-            return UserBL.EnterWorker(password, firstName, lastName);
+            if (login == null)
+                return " 0";
+            return UserBL.EnterWorker(login.Password, login.FirstName, login.LastName);
         }
         //רשימת כל העובדים 
         [Route("GetAllWorker")]
@@ -52,11 +55,11 @@ namespace API.Controllers
             UserBL.GetEnterSalaryWorker(id, hour);
         }
         //עדכון פרטי העובד
-        [Route("GetUpdateWorker/{id}/{firstName}/{lastName}/{phone}/{address}/{city}/{password}/{gmail}/{role}")]
-        public int GetUpdateWorker(string id, string firstName, string lastName, string phone,
-           string address, string city, string password, string gmail, string role)
+        [HttpPost]
+        [Route("UpdateWorker")]
+        public int UpdateWorker([FromBody] DTO.Worker worker)
         {
-           return  UserBL.UpdateWorker(new Worker(id, firstName, lastName, phone, address, city, password, gmail, role));
+            return UserBL.UpdateWorker(worker);
         }
         // id קבלת פרטי העובד לפי
         [Route("GetWorker/{id}")]

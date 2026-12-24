@@ -3,6 +3,7 @@ using System;
 using System.IO;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Serialization;
@@ -85,21 +86,29 @@ namespace BLL
         //הוספת עובד חדש
         public static int AddNewWorker(DTO.Worker worker)
         {
+            if (worker == null || string.IsNullOrEmpty(worker.Password))
+                return 0;
+            //שמירת הסיסמה כ-hash ולא כטקסט גלוי
+            worker.Password = PasswordHasher.Hash(worker.Password);
             DAL.Worker wDAL = DTO.Worker.ConvertUserToDAL(worker);
-           
             return UsersDalDB.AddWorkerDB(wDAL);
         }
         //הוספת לקוח חדש
         public static int AddUser(DTO.Customer user)
         {
-        //התחברות לדאטה בייס שנמצא בדאל
-        DAL.Customer uDAL = DTO.Customer.ConvertUserToDAL(user);    
+            if (user == null || string.IsNullOrEmpty(user.Password))
+                return 0;
+            //שמירת הסיסמה כ-hash ולא כטקסט גלוי
+            user.Password = PasswordHasher.Hash(user.Password);
+            DAL.Customer uDAL = DTO.Customer.ConvertUserToDAL(user);
             return UsersDalDB.AddUserDB(uDAL);
         }
         //עדכון מי נכנס
         public static string EnterWorker(string password, string firstName, string lastName)
         {
-            return UsersDalDB.ExaminationDB( password,  firstName,  lastName);
+            if (string.IsNullOrEmpty(password))
+                return " 0";
+            return UsersDalDB.ExaminationDB(hash => PasswordHasher.Verify(password, hash), firstName, lastName);
         }
         //קבלת כל הלקוחות
         public static List<DTO.Customer> GetUsers()
@@ -143,16 +152,23 @@ namespace BLL
         //עדכוןפרטי העובד
         public static int UpdateWorker(DTO.Worker worker)
         {
+            if (worker == null)
+                return 0;
+            //סיסמה ריקה = לא משנים את הסיסמה הקיימת
+            worker.Password = string.IsNullOrEmpty(worker.Password) ? null : PasswordHasher.Hash(worker.Password);
             DAL.Worker wDAL = DTO.Worker.ConvertUserToDAL(worker);
-          return UsersDalDB.UpdateWorkerDB(wDAL);
+            return UsersDalDB.UpdateWorkerDB(wDAL);
         }
         //עדכון פרטי הלקוח
         public static int UpdateCustomer(DTO.Customer customer,int id)
         {
+            if (customer == null)
+                return 0;
             DTO.Customer customer1 = CustonerID(id);
-            //
             if (customer1 != null)
             {
+                //סיסמה ריקה = לא משנים את הסיסמה הקיימת
+                customer.Password = string.IsNullOrEmpty(customer.Password) ? null : PasswordHasher.Hash(customer.Password);
                 customer.PersonID = customer1.PersonID;
                 DAL.Customer cDAL = DTO.Customer.ConvertUserToDAL(customer);
                 return UsersDalDB.UpdateCustomerDB(cDAL, id);
@@ -168,6 +184,60 @@ namespace BLL
         public static int DelateCustomer(string id)
         {
            return UsersDalDB.DelateCustomerDB(id);
+        }
+    }
+
+    //הצפנת סיסמאות (PBKDF2): שומרים רק hash עם salt, אף פעם לא את הסיסמה עצמה
+    public static class PasswordHasher
+    {
+        private const int SaltSize = 16;
+        private const int HashSize = 32;
+        private const int Iterations = 10000;
+
+        //מחזיר מחרוזת בפורמט: iterations.salt.hash
+        public static string Hash(string password)
+        {
+            byte[] salt = new byte[SaltSize];
+            using (var rng = RandomNumberGenerator.Create())
+            {
+                rng.GetBytes(salt);
+            }
+            byte[] hash;
+            using (var pbkdf2 = new Rfc2898DeriveBytes(password, salt, Iterations, HashAlgorithmName.SHA256))
+            {
+                hash = pbkdf2.GetBytes(HashSize);
+            }
+            return Iterations + "." + Convert.ToBase64String(salt) + "." + Convert.ToBase64String(hash);
+        }
+
+        //בודק אם הסיסמה מתאימה ל-hash השמור
+        public static bool Verify(string password, string stored)
+        {
+            if (string.IsNullOrEmpty(password) || string.IsNullOrEmpty(stored))
+                return false;
+            string[] parts = stored.Split('.');
+            if (parts.Length != 3)
+                return false;
+            try
+            {
+                int iterations = int.Parse(parts[0]);
+                byte[] salt = Convert.FromBase64String(parts[1]);
+                byte[] expected = Convert.FromBase64String(parts[2]);
+                byte[] actual;
+                using (var pbkdf2 = new Rfc2898DeriveBytes(password, salt, iterations, HashAlgorithmName.SHA256))
+                {
+                    actual = pbkdf2.GetBytes(expected.Length);
+                }
+                //השוואה בזמן קבוע
+                int diff = actual.Length ^ expected.Length;
+                for (int i = 0; i < actual.Length && i < expected.Length; i++)
+                    diff |= actual[i] ^ expected[i];
+                return diff == 0;
+            }
+            catch (FormatException)
+            {
+                return false;
+            }
         }
     }
 }

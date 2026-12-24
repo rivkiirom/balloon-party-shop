@@ -13,9 +13,11 @@ function sendRequest() {
 
     let req = new XMLHttpRequest();
     //פתיחת קריאה חדשה - סוג וכתובת
-    req.open('get', 'https://localhost:44321/api/worker/GetWorker/' + password + '/' + name + '/' + lastname, true);
+    //הסיסמה נשלחת בגוף הבקשה (POST) ולא בכתובת
+    req.open('post', 'https://localhost:44321/api/worker/Login', true);
+    req.setRequestHeader('Content-Type', 'application/json');
     //שליחת הבקשה
-    req.send();
+    req.send(JSON.stringify({ Password: password, FirstName: name, LastName: lastname }));
     //req.responseText קבלת התשובה למשתנה
     req.onload = function () {
       //הדפסת התשובה על המסך

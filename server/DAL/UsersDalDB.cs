@@ -105,10 +105,8 @@ namespace DAL
             using (BalloonDesignShopDBEntities DB = new BalloonDesignShopDBEntities())
             {
                 Person p= DB.People.FirstOrDefault(i => i.Id == ca.PersonID);
-                if (p != null) 
+                if (p != null)
                     return 2;
-                if (GetPasswordOfUserDB(ca.PersonID, ca.Person.Password) == false)
-                    return 3;
                 DB.People.Add(ca.Person);
                 ca.PersonID = ca.Person.Id;
                 DAL.Customer cv = DB.Customers.Add(ca);
@@ -127,8 +125,6 @@ namespace DAL
                 Person p = DB.People.FirstOrDefault(i => i.Id == w.PersonId);
                 if (p != null)
                     return 2;
-                if (GetPasswordOfUserDB(w.PersonId, w.Person.Password) == false)
-                    return 3;
                 DB.People.Add(w.Person);
                 w.PersonId = w.Person.Id;
                 DAL.Worker h = DB.Workers.Add(w);
@@ -155,19 +151,29 @@ namespace DAL
             }
         }
         //בדיקת משתמש אם לקוח, עובד או מנהל
-        public static string ExaminationDB(string password, string firstName, string lastName)
+        //passwordMatches בודק את הסיסמה מול ה-hash השמור
+        public static string ExaminationDB(Func<string, bool> passwordMatches, string firstName, string lastName)
         {
             using (BalloonDesignShopDBEntities DB = new BalloonDesignShopDBEntities())
             {
-                DAL.Worker w = DB.Workers.Where(i => i.Person.Password == password && i.Person.FirstName == firstName && i.Person.LastName == lastName).FirstOrDefault();
+                DAL.Worker w = DB.Workers.Include("Person")
+                    .Where(i => i.Person.FirstName == firstName && i.Person.LastName == lastName)
+                    .ToList()
+                    .FirstOrDefault(i => passwordMatches(i.Person.Password));
                 if (w != null)
                     return w.PersonId + " 1";
 
-                DAL.Customer c = DB.Customers.Where(i => i.Person.Password == password && i.Person.FirstName == firstName && i.Person.LastName == lastName).FirstOrDefault();
+                DAL.Customer c = DB.Customers.Include("Person")
+                    .Where(i => i.Person.FirstName == firstName && i.Person.LastName == lastName)
+                    .ToList()
+                    .FirstOrDefault(i => passwordMatches(i.Person.Password));
                 if (c != null)
                     return c.Id + " 2";
 
-                DAL.Person p = DB.People.Where(i => i.Password == password && i.FirstName == firstName && i.LastName == lastName).FirstOrDefault();
+                DAL.Person p = DB.People
+                    .Where(i => i.FirstName == firstName && i.LastName == lastName)
+                    .ToList()
+                    .FirstOrDefault(i => passwordMatches(i.Password));
                 if (p != null)
                     return p.Id + " 3";
 
@@ -229,17 +235,6 @@ namespace DAL
                 DB.SaveChanges();
             }
         }
-        //בדיקה אם הסיסמה כבר קיימת
-        public static bool GetPasswordOfUserDB(string id, string password)
-        {
-            using (BalloonDesignShopDBEntities DB = new BalloonDesignShopDBEntities())
-            {
-                if (DB.People.FirstOrDefault(i => i.Password == password) == null)
-                    if (DB.People.FirstOrDefault(h => h.Id == id) == null)
-                        return true;
-                return false;
-            }
-        }
         //בדיקה אם המייל כבר קיים
         public static bool GetGmailOfUserDB(string id, string gmail)
         {
@@ -270,7 +265,8 @@ namespace DAL
                 DAL.Customer cc = DB.Customers.First(i => i.Id == id);
                 if (cc != null)
                 {
-                    if (!GetPasswordOfUserDB(customer.PersonID, customer.Person.Password))
+                    //מעדכנים סיסמה רק אם נשלחה סיסמה חדשה
+                    if (!string.IsNullOrEmpty(customer.Person.Password))
                     {
                         DB.People.First(b => b.Id == cc.PersonID).Password = customer.Person.Password;
                     }
@@ -300,7 +296,8 @@ namespace DAL
                 DAL.Worker w = DB.Workers.First(i => i.PersonId == worker.PersonId);
                 if (w != null)
                 {
-                    if (!GetPasswordOfUserDB(worker.PersonId, worker.Person.Password))
+                    //מעדכנים סיסמה רק אם נשלחה סיסמה חדשה
+                    if (!string.IsNullOrEmpty(worker.Person.Password))
                     {
                         DB.People.First(b => b.Id == w.PersonId).Password = worker.Person.Password;
                     }

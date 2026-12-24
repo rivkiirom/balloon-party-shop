@@ -15,11 +15,11 @@ namespace API.Controllers
     public class CustomerController : ApiController
     {
         //להכנסת פרטי לקוח
-        [Route("GetAddNewUser/{identity}/{firstName}/{lastName}/{phone}/{address}/{city}/{password}/{gmail}/{birthDate}")]
-        public int GetAddNewUser(string identity, string firstName, string lastName, 
-           string address, string city, string password,string gmail, string phone, DateTime birthDate)
+        [HttpPost]
+        [Route("AddNewUser")]
+        public int AddNewUser([FromBody] DTO.Customer customer)
         {
-            return UserBL.AddUser(new DTO.Customer( firstName, lastName, identity,gmail, phone, address, city, password, birthDate));
+            return UserBL.AddUser(customer);
         }
         // רשימת כל לקוחות 
         [Route("GetAllUsers")]
@@ -37,11 +37,11 @@ namespace API.Controllers
             UserBL.GetPromotionalOfCustomer(id);
         }
         //עדכון נתוני הלקוח
-        [Route("GetUpdateCustomer/{id}/{firstName}/{lastName}/{phone}/{address}/{city}/{password}/{gmail}/{birthDate}")]
-        public int GetUpdateCustomer(int id, string firstName, string lastName, string phone,
-           string address, string city, string password, string gmail, DateTime birthDate)
+        [HttpPost]
+        [Route("UpdateCustomer/{id}")]
+        public int UpdateCustomer(int id, [FromBody] DTO.Customer customer)
         {
-             return UserBL.UpdateCustomer(new DTO.Customer(firstName, lastName, phone, address, city, password, gmail, birthDate),id);     
+            return UserBL.UpdateCustomer(customer, id);
         }
         // id קבלת פרטי הלקוח לפי
         [Route("GetCustomer/{id}")]

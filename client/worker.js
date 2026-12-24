@@ -13,9 +13,21 @@ function sendRequestnewWorker() {
   //יצירת קריאה חדשה
   let req = new XMLHttpRequest();
   //פתיחת קריאה חדשה - סוג וכתובת
-  req.open('get', 'https://localhost:44321/api/worker/GetAddNewWorker/' + identity + '/' + name + '/' + lastname + '/' + phone + '/' + Address + '/' + City + '/' + password + '/' + gmail + '/' + role, true);
+  //הסיסמה נשלחת בגוף הבקשה (POST) ולא בכתובת
+  req.open('post', 'https://localhost:44321/api/worker/AddNewWorker', true);
+  req.setRequestHeader('Content-Type', 'application/json');
   //שליחת הבקשה
-  req.send();
+  req.send(JSON.stringify({
+    PersonId: identity,
+    FirstName: name,
+    LastName: lastname,
+    Phone: phone,
+    Address: Address,
+    City: City,
+    Password: password,
+    Gmail: gmail,
+    Role: role
+  }));
   //req.responseText קבלת התשובה למשתנה
   req.onload = function () {
     if (req.response == 2)
@@ -23,9 +35,7 @@ function sendRequestnewWorker() {
     //הדפסת התשובה על המסך
     if (req.response == 0)
       alert("הלקוח לא הצטרף")
-    if (req.response == 3)
-      alert("הסיסמה כבר קיימת")
-    if (req.response != 0 && req.response != 2 && req.response != 3)
+    if (req.response != 0 && req.response != 2)
       alert("hello to " + name + " " + lastname + " אנא התחבר לדף עובד ")
     //הדפסת התשובה על המסך
     window.location.href = "manager.html"
@@ -99,10 +109,6 @@ function GetAllWorker() {
     d1.innerHTML = "City"
     r.appendChild(d1)
 
-    d1 = document.createElement('th');
-    d1.innerHTML = "Password"
-    r.appendChild(d1)
-
     // הוספת שורת כותרת
     table.appendChild(r)
 
@@ -157,10 +163,6 @@ function GetAllWorker() {
 
       d1 = document.createElement('td');
       d1.innerHTML = users[i].City;
-      r.appendChild(d1)
-
-      d1 = document.createElement('td');
-      d1.innerHTML = users[i].Password;
       r.appendChild(d1)
       // הוספת שורות תוכן
       table.appendChild(r)
@@ -321,7 +323,6 @@ function GetWorker() {
   req.onload = function () {
     users = JSON.parse(req.response);
     document.querySelector("#ne").value = users.FirstName;
-    document.querySelector("#pd").value = users.Password;
     document.querySelector("#le").value = users.LastName;
     document.querySelector("#As").value = users.Address;
     document.querySelector("#cuy").value = users.City;
@@ -334,7 +335,6 @@ function GetWorker() {
 function tempWorker(name, password, lastname, identity, Address, City, phone, gmail, role) {
   if (
     name === "" ||
-    password === "" ||
     lastname === "" ||
     identity === "" ||
     Address === "" ||
@@ -352,8 +352,9 @@ function tempWorker(name, password, lastname, identity, Address, City, phone, gm
     return false;
   }
 
-  if (password.length > 9) {
-    alert("Password should not exceed 9 characters");
+  //סיסמה ריקה = לא משנים את הסיסמה
+  if (password !== "" && !/^[0-9]{9}$/.test(password)) {
+    alert("Password should be exactly 9 digits");
     return false;
   }
   if (identity.length > 9) {
@@ -379,9 +380,21 @@ function UpdateWorker() {
     //יצירת קריאה ח  
     let req = new XMLHttpRequest();
     //פתיחת קריאה חדשה - סוג וכתובת                                                                                                                                                 
-    req.open('get', 'https://localhost:44321/api/worker/GetUpdateWorker/' + identity + '/' + name + '/' + lastname + '/' + phone + '/' + Address + '/' + City + '/' + password + '/' + gmail + '/' + role, true);
+    //הסיסמה נשלחת בגוף הבקשה (POST) ולא בכתובת
+    req.open('post', 'https://localhost:44321/api/worker/UpdateWorker', true);
+    req.setRequestHeader('Content-Type', 'application/json');
     //שליחת הבקשה
-    req.send();
+    req.send(JSON.stringify({
+      PersonId: identity,
+      FirstName: name,
+      LastName: lastname,
+      Phone: phone,
+      Address: Address,
+      City: City,
+      Password: password,
+      Gmail: gmail,
+      Role: role
+    }));
     //req.responseText קבלת התשובה למשתנה
     req.onload = function () {
       if (req.response == 1)

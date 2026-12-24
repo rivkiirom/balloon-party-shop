@@ -21,9 +21,21 @@ function sendRequestnewcustomer() {
     //יצירת קריאה חדשה
     let req = new XMLHttpRequest();
     //פתיחת קריאה חדשה - סוג וכתובת                                                                                                                        
-    req.open('get', 'https://localhost:44321/api/Customer/GetAddNewUser/' + identity + '/' + name + '/' + lastname + '/' + phone + '/' + Address + '/' + City + '/' + password + '/' + gmail + '/' + birthDate, true);
+    //הסיסמה נשלחת בגוף הבקשה (POST) ולא בכתובת
+    req.open('post', 'https://localhost:44321/api/Customer/AddNewUser', true);
+    req.setRequestHeader('Content-Type', 'application/json');
     //שליחת הבקשה
-    req.send();
+    req.send(JSON.stringify({
+      PersonID: identity,
+      FirstName: name,
+      LastName: lastname,
+      Phone: phone,
+      Address: Address,
+      City: City,
+      Password: password,
+      Gmail: gmail,
+      BirthDate: birthDate
+    }));
     //req.responseText קבלת התשובה למשתנה
     req.onload = function () {
       if (req.response == 2)
@@ -31,9 +43,7 @@ function sendRequestnewcustomer() {
       //הדפסת התשובה על המסך
       if (req.response == 0)
         alert("הלקוח לא הצטרף")
-      if (req.response == 3)
-        alert("הסיסמה כבר קיימת")
-      if (req.response != 0 && req.response != 2 && req.response != 3) {
+      if (req.response != 0 && req.response != 2) {
         alert("hello to " + name + " " + lastname)
       }
       window.location.href = "index.html"
@@ -101,10 +111,6 @@ function GetAllCustomer() {
     d1.innerHTML = "City"
     r.appendChild(d1)
 
-    d1 = document.createElement('th');
-    d1.innerHTML = "Password"
-    r.appendChild(d1)
-
     // הוספת שורת כותרת
     table.appendChild(r)
 
@@ -152,10 +158,6 @@ function GetAllCustomer() {
       d1 = document.createElement('td');
       d1.innerHTML = users[i].City;
       r.appendChild(d1)
-
-      d1 = document.createElement('td');
-      d1.innerHTML = users[i].Password;
-      r.appendChild(d1)
       // הוספת שורות תוכן
       table.appendChild(r)
     }
@@ -178,7 +180,6 @@ function UpdateCustomer() {
       if (req.responseText != "null") {
         users = JSON.parse(req.response);
         document.querySelector("#n").value = users.FirstName;
-        document.querySelector("#pa").value = users.Password;
         document.querySelector("#l").value = users.LastName;
         document.querySelector("#a").value = users.Address;
         document.querySelector("#c").value = users.City;
@@ -203,8 +204,7 @@ function temp2(gmail, phone, City, Address, identity, lastname, password, name) 
     identity === "" ||
     phone === "" ||
     Address === "" ||
-    City === "" ||
-    password === ""
+    City === ""
   ) {
     alert("Please fill in all the fields");
     return false;
@@ -215,8 +215,9 @@ function temp2(gmail, phone, City, Address, identity, lastname, password, name) 
     return false;
   }
 
-  if (password.length > 9) {
-    alert("Password should not exceed 9 characters");
+  //סיסמה ריקה = לא משנים את הסיסמה
+  if (password !== "" && !/^[0-9]{9}$/.test(password)) {
+    alert("Password should be exactly 9 digits");
     return false;
   }
   if (identity.length > 9) {
@@ -234,16 +235,24 @@ function sendUpdatecustomer() {
   let identity = localStorage.getItem('id')
   let Address = document.querySelector("#a").value;
   let City = document.querySelector("#c").value;
-  let birthDate = "02-09-2000";
   let phone = document.querySelector("#pp").value;
   let gmail = document.querySelector("#g").value;
   if (temp2(gmail, phone, City, Address, identity, lastname, password, name)) {
-    //יצירת קריאה ח  
+    //יצירת קריאה ח
     let req = new XMLHttpRequest();
-    //פתיחת קריאה חדשה - סוג וכתובת                                                                                                                                                     
-    req.open('get', 'https://localhost:44321/api/Customer/GetUpdateCustomer/' + identity + '/' + name + '/' + lastname + '/' + phone + '/' + Address + '/' + City + '/' + password + '/' + gmail + '/' + birthDate, true);
+    //הסיסמה נשלחת בגוף הבקשה (POST) ולא בכתובת
+    req.open('post', 'https://localhost:44321/api/Customer/UpdateCustomer/' + identity, true);
+    req.setRequestHeader('Content-Type', 'application/json');
     //שליחת הבקשה
-    req.send();
+    req.send(JSON.stringify({
+      FirstName: name,
+      LastName: lastname,
+      Phone: phone,
+      Address: Address,
+      City: City,
+      Password: password,
+      Gmail: gmail
+    }));
     //req.responseText קבלת התשובה למשתנה
     req.onload = function () {
       if (req.response == 1)

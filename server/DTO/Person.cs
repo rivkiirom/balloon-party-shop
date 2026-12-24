@@ -65,7 +65,7 @@ namespace DTO
             {
                 FirstName = worker.FirstName,
                 LastName = worker.LastName,
-                Password = worker.Password
+                Password = null //לא מחזירים סיסמה ללקוח
             };
         }
   

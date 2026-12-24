@@ -79,7 +79,7 @@ namespace DTO
                 Phone = person.Phone,
                 Address = person.Address,
                 City = person.City,
-                Password = person.Password,
+                Password = null, //לא מחזירים סיסמה ללקוח
                 Gmail = person.Gmail,
                 Role = worker.Role,
                 Hour =worker.Hour,
