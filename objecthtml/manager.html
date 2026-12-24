@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>עיצוב בלונים</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="temp.css">
+  <link rel="stylesheet" href="bootstrap.css">
+  <link rel="icon" type="image/x-icon" href="logo.png">
+  <style>
+    body {
+      background-image: url('imgs/imgg.jpg');
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-size: 100% 100%;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <img src="logo.png" alt="" style="margin-left: 5px;">
+  </header>
+
+  <main>
+    <a href="index.html"> <input class="b" type="button" value="לחזרה לדף הבית  "></a>
+    <div id="worker">
+      <div>
+        <br>
+        <a href="subproduct.html"><button class="b">להסרת מוצר</button></a>
+        <br>
+        <a href="UpdateBallon.html"><button class="b">לעדכון בלון</button></a>
+        <br>
+        <a href="UpdateBallonDesigner.html"><button class="b">לעדכון עיצוב בלונים</button></a>
+        <br>
+        <a href="open2.html"><button class="b">להוספת עובד חדש </button></a>
+        <br>
+      </div>
+      <br>
+      <div>
+        <a href="add.html"> <button onload="GetAllBalloon()" class="b"
+            onclick="document.getElementById('id02').style.display='block'" style="width:auto;">להוספת
+            עיצוב בלונים חדש</button></a>
+      </div>
+      <br>
+      <div>
+        <button class="b" onclick="document.getElementById('id03').style.display='block'" style="width:auto;">להוספת
+          בלון חדש</button>
+
+        <div id="id03" class="modal">
+
+          <form class="modal-content animate" onsubmit="return flag()">
+            <div class=" imgcontainer">
+              <span onclick="document.getElementById('id03').style.display='none'" class="close"
+                title="Close Modal">&times;</span>
+              <!-- <img src="img_avatar2.png" alt="Avatar" class="avatar">אפשרות להוסיף את התמונה -->
+            </div>
+
+            <div class="conta">
+              <label for="ssize"><b>size</b></label>
+              <input id="ssize" type="text" placeholder="Enter size" name="ssize" required>
+
+              <label for="pprice"><b>price</b></label>
+              <input id="pprice" type="price" placeholder="Enter Price" name="pprice" required>
+              <br>
+              <label for="prctName"><b>productName</b></label>
+              <br>
+              <input id="prctName" type="text" placeholder="Enter productName"
+                name="prctName" required>
+              <br>
+              <label for="Color"><b>Color</b></label>
+              <br>
+              <input id="Color" type="Color" placeholder="Enter Color" name="Color" required>
+              <br>
+              <label for="UnitsInStock"><b>UnitsInStock</b></label>
+              <input id="UnitsInStock" type="text" placeholder="Enter UnitsInStock" name="UnitsInStock" required>
+
+              <button type="submit" class="bu" onclick="newBallon()">add </button>
+              <!-- <label>
+              <input type="checkbox" checked="checked" name="remember">להוספת מוצר חדש
+            </label> -->
+            </div>
+            <div id="ress"></div>
+
+            <div class="conta" style="background-color:#f1f1f1">
+              <button type="button" class="bu" onclick="document.getElementById('id03').style.display='none'"
+                class="cancelbtn">Cancel</button>
+
+            </div>
+          </form>
+        </div>
+
+      </div>
+      <br>
+      <div>
+        <button class="b" onclick="document.getElementById('id7').style.display='block'" style="width:auto;">להסרת עובד
+        </button>
+
+
+        <div id="id7" class="modal">
+
+          <form class="modal-content animate" onsubmit="return flag()">
+            <div class=" imgcontainer">
+              <span onclick="document.getElementById('id7').style.display='none'" class="close"
+                title="Close Modal">&times;</span>
+            </div>
+
+            <div class="conta">
+              <label for="idd"><b>id</b></label>
+              <input id="idd" type="text" placeholder="Enter id" name="UnitsInStock" required>
+
+              <button type="submit" class="bu" onclick="GetDelateWorker()">remove </button>
+
+            </div>
+            <div id="ress"></div>
+
+
+          </form>
+        </div>
+
+
+      </div>
+      <br>
+      <div>
+        <button class="b" onclick="document.getElementById('id9').style.display='block'" style="width:auto;">להסרת לקוח
+        </button>
+
+        <div id="id9" class="modal">
+
+          <form class="modal-content animate" onsubmit="return flag()">
+            <div class=" imgcontainer">
+              <span onclick="document.getElementById('id9').style.display='none'" class="close"
+                title="Close Modal">&times;</span>
+            </div>
+
+            <div class="conta">
+              <label for="idcc"><b>id</b></label>
+              <input id="idcc" type="text" placeholder="Enter id" name="UnitsInStock" required>
+
+              <button type="submit" class="bu" onclick="GetDelateCustomer1()">remove </button>
+
+            </div>
+            <div id="ress"></div>
+
+          </form>
+        </div>
+
+
+      </div>
+      <br>
+      <input class="b" type="button" value="לקוחות" onclick="GetAllCustomer()">
+      <input class="b" type="button" value="עובדים" onclick="GetAllWorker()">
+      <input class="b" type="button" value="בלונים" onclick="GettableBallon()">
+    </div>
+    <div id="odiv11"></div>
+    <div id="odiv12"></div>
+    <div id="bal"></div>
+    </div>
+    <div id="odiv"></div>
+  </main>
+
+  <footer class="footer1">
+    <div>
+      <h3>&copy; רבקי אירום</h3>
+    </div>
+
+  </footer>
+
+  <script src="object.js"></script>
+  <script src="temp.js"></script>
+  <script src="customer.js"></script>
+  <script src="worker.js"></script>
+  <script src="product.js"></script>
+</body>
+
+</html>

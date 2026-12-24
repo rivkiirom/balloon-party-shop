@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="51acb3e3e700481ab25325ef0083f437" Name="Diagram1" ZoomLevel="74">
+        <EntityTypeShape EntityType="BalloonDesignShopDBModel.Ballon" Width="1.5" PointX="9.875" PointY="4" IsExpanded="true" />
+        <EntityTypeShape EntityType="BalloonDesignShopDBModel.BallonDesigner" Width="1.5" PointX="6.625" PointY="6.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="BalloonDesignShopDBModel.BallonDesignerDetail" Width="1.5" PointX="13.875" PointY="6.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BalloonDesignShopDBModel.Customer" Width="1.5" PointX="3.75" PointY="11.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="BalloonDesignShopDBModel.Order" Width="1.5" PointX="15.125" PointY="0.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BalloonDesignShopDBModel.OrdersDetail" Width="1.5" PointX="13" PointY="3.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BalloonDesignShopDBModel.Person" Width="1.5" PointX="1.5" PointY="11.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BalloonDesignShopDBModel.Product" Width="1.5" PointX="3.25" PointY="3.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BalloonDesignShopDBModel.ProductsType" Width="1.5" PointX="0.75" PointY="6.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BalloonDesignShopDBModel.Worker" Width="1.5" PointX="3.75" PointY="15.375" IsExpanded="true" />
+        <AssociationConnector Association="BalloonDesignShopDBModel.FK_Ballon_ToProducts" ManuallyRouted="false" />
+        <AssociationConnector Association="BalloonDesignShopDBModel.FK_BallonDesignerDetails_ToBallon" ManuallyRouted="false" />
+        <AssociationConnector Association="BalloonDesignShopDBModel.FK_BallonDesigner_ToProduct" ManuallyRouted="false" />
+        <AssociationConnector Association="BalloonDesignShopDBModel.FK_BallonDesignerDetails_ToBallonDdesigner" ManuallyRouted="false" />
+        <AssociationConnector Association="BalloonDesignShopDBModel.FK_Customer_ToPerson" ManuallyRouted="false" />
+        <AssociationConnector Association="BalloonDesignShopDBModel.FK_Orders_ToCustomr" ManuallyRouted="false" />
+        <AssociationConnector Association="BalloonDesignShopDBModel.FK_OrdersDetails_ToOrder" ManuallyRouted="false" />
+        <AssociationConnector Association="BalloonDesignShopDBModel.FK_OrdersDetails_ToProduct" ManuallyRouted="false" />
+        <AssociationConnector Association="BalloonDesignShopDBModel.FK_Worker_ToPerson" ManuallyRouted="false" />
+        <AssociationConnector Association="BalloonDesignShopDBModel.FK_ProductToProductsTypes" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

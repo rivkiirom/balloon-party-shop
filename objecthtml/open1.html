@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>עיצוב בלונים</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="temp.css">
+  <link rel="icon" type="image/x-icon" href="logo.png">
+
+  <style>
+    body {
+      background-image: url('imgs/imgg.jpg');
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-size: 100% 100%;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <img src="logo.png" alt="" style="margin-left: 5px;">
+  </header>
+
+  <main>
+    <a href="index.html"> <input class="b" type="button" value=" לחזרה לדף הבית "></a>
+    <a href="‏updateCustomer.html"> <input class="b" type="button" value=" לעדכון פרטים"></a>
+    <div id="conntactt">
+      <form onsubmit="return flag()">
+        <p>להצטרפות כלקוח חדש הכנס פרטים:</p>
+        <div id="f">
+          <p>
+            <label for="name">שם :</label>
+            <input id="name" type="text" pattern="[A-Za-z\u0590-\u05FF]+" placeholder="ישראל" required>
+          </p>
+          <p>
+            <label for="lastname">שם משפחה:</label>
+            <input id="lastname" type="text" pattern="[A-Za-z\u0590-\u05FF]+" placeholder="ישראלי" required>
+          </p>
+          <p>
+            <label for="identity">מספר זהות :</label>
+            <input id="identity" type="text" required pattern="[0-9]{9}" placeholder="ישראל" required>
+          </p>
+          <p>
+            <label for="ggmail">מייל :</label>
+            <input id="ggmail" type="email" placeholder="מייל" required>
+          </p>
+          <p>
+            <label for="pphone">טלפון :</label>
+            <input id="pphone" type="tel" required pattern="[0-9]{10}" placeholder="0501234567" required>
+          </p>
+          <p>
+            <label for="Aaddress">כתובת :</label>
+            <input id="Aaddress" type="text" placeholder="רמבם" required>
+          </p>
+          <p>
+            <label for="ccity">עיר:</label>
+            <input id="ccity" type="text" pattern="[A-Za-z\u0590-\u05FF]+" placeholder="ירושלים" required>
+          </p>
+          <p>
+            <label for="password">סיסמה :</label>
+            <input id="password" type="password" required pattern="[0-9]{9}" placeholder="ישראל" required>
+          </p>
+          <p>
+            <label for="bbirthDate">תאריך לידה :</label>
+            <input id="bbirthDate" type="date">
+          </p>
+
+          <input type="submit" value="שלח" onclick="sendRequestnewcustomer()">
+          <input type="reset" value="ביטול">
+          <div id="res"></div>
+        </div>
+      </form>
+    </div>
+
+  </main>
+
+  <footer class="footer1">
+
+    <div>
+      <h3>&copy; רבקי אירום</h3>
+
+    </div>
+  </footer>
+  <script src="object.js"></script>
+  <script src="temp.js"></script>
+  <script src="customer.js"></script>
+  <script src="worker.html"></script>
+  <script src="product.js"></script>
+</body>
+
+</html>

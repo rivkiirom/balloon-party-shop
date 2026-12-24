@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>עיצוב בלונים</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="temp.css">
+    <link rel="stylesheet" href="bootstrap.css">
+    <link rel="icon" type="image/x-icon" href="logo.png">
+    <style>
+        body {
+            background-image: url('imgs/imgg.jpg');
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-size: 100% 100%;
+        }
+    </style>
+</head>
+
+<body onload="GetSalaryOfWorker()">
+    <header>
+        <img src="logo.png" alt="" style="margin-left: 5px;">
+    </header>
+
+    <main>
+        <a href="index.html"> <input class="b" type="button" value=" לחזרה לדף הבית "></a>
+        <div id="namew"></div>
+        <div id="worker">
+            <!-- <input class="b" type="button" value="רשימת עיצובים" onclick="GetAllBalloon_designer()">
+            <br> -->
+
+           <a href="updateWorker.html"> <input class="b" type="button" value="לעדכון פרטים"></a>
+            <!-- <input class="b" type="button" value="רשימת הזמנות" onclick="GetAllOrder()">  -->
+            <!-- <input class="b" type="button" value=" סך שעות העבודה להיום:" onclick="GetSalary()">
+            <label for="hour"><b>hour</b></label>
+              <input id="hour" type="text" placeholder="Enter hour" name="hour" required> --> 
+        </div>
+        <div id="diva" class="e"></div>
+        <div id="odiv" class="e"></div>
+        <div id="salaryOfWorker"></div>
+        <button onclick="topFunction()" id="myBtn" title="Go to top">לראש הדף</button>
+    </main>
+
+    <footer class="footer1">
+        <div>
+            <div>
+                <h3>&copy; רבקי אירום</h3>
+            </div>
+        </div>
+    </footer>
+     <script src="worker.js"></script>
+      <script src="product.js"></script>
+</body>
+</html>

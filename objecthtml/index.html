@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>עיצוב בלונים</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="temp.css">
+    <link rel="icon" type="image/x-icon" href="logo.png">
+
+    <!-- <meta name="viewport" content="width=device-width, initial-scale=1"> -->
+</head>
+
+<body>
+    <header>
+        <img src="logo.png" alt="" style="margin-left: 5px;">
+    </header>
+
+    <nav class="list">
+        <ul>
+            <li><a href="index.html">דף הבית</a></li>
+            <li><a href="open1.html">ללקוח חדש/עדכון פרטים</a></li>
+            <li><a href="shop.html">חנות</a></li>
+            <li><a href="design_types.html">סוגי עיצוב</a></li>
+            <li><a href="order.html">להזמנות שבסל הקניות</a></li>
+            <li><a href="about.html">אודות</a></li>
+            <li><a href="contact.html">יצירת קשר</a></li>
+        </ul>
+    </nav>
+
+    <main>
+      
+        <!-- <div class="parent"> -->
+        <!-- <div class="index" class="div1"></div> -->
+            <div class="div2">  
+                <div class="containe">
+                    <div class="content">
+                        <div id="yy">
+            <h2>
+משתמש יקר הצאתך מהאתר אנא לחץ להתנתקות</h2>  <input type="button" class="b" value="להתנתקות לחץ" onclick="cleanLocalStorage()">
+        </div>
+                        <h1>שמחים עם <br>אירועי 2023 </h1> 
+                    </div>
+                </div>
+                <div id="work1">
+                    <div id="open1">
+                        <form onsubmit="return flag()">
+                            <div>
+                                <p>
+                                    <label for="sm"> שם מלא :</label>
+                                    <input type="text" id="name" name="name" placeholder="ישראל ישראלי">
+                                </p>
+                                <p>
+                                    <label for="sm"> שם מלא :</label>
+                                    <input type="text" id="lastname" name="name" placeholder="ישראל ישראלי">
+                                </p>
+                                <p>
+                                    <label for="sm">סיסמא :</label>
+                                    <input id="password" type="text" required  pattern="[0-9]{9}" name="name" placeholder="זהו שדה חובה!">
+                                </p>
+
+                                <input type="reset" value="ביטול">
+                                <input type="button" id="uname" value="שליחה" onclick="sendRequest()">
+                            </div>
+                            <div id="res"></div>
+                        </form>
+                    </div>
+                </div>
+                <section>
+                    <img class="mySlides" src="imgs/img2.jpg">
+                    <img class="mySlides" src="imgs/img5.png">
+                    <img class="mySlides" src="imgs/img3.png">
+                </section>
+            </div>
+        <!-- <div class="index" class="div3"></div> -->
+        <div>
+            <figure>
+                <p>
+                <h1>עומדים לפני אירוע משמעותי? רוצים לפנק מישהו במשהו שובר שיגרה ומרשים במיוחד?</h1>
+                <h2>
+                    יופי. בחרתם נכון, 'בלון-שלמות של שמחה ' חנות בלונים לאירועים באשדוד, הוא המקום הכי נכון
+                    ומדויק
+                    בעבורכם.
+                    מי אנחנו?
+                    אז בואו רק נערוך היכרות קצרה לפני שנתחיל. אנחנו 'בלון-שלמות של שמחה'. באמתחתנו הרבה שנים של
+                    עיצובי
+                    בלונים מפוארים. אנחנו אחראיים למאות רבות של הפקות ענק ואירועים יוקרתיים שעוצבו בבלונים על
+                    ידינו.
+                    ההיסטוריה המקצועית שלנו גדושה בעבודות פאר של עיצובי בלונים. האתר שלנו מלא בתמונות שאנחנו
+                    גאים
+                    להציג
+                    בפניכם, מאירועים שקישטנו ועיצבנו בבלונים, וכל זה לשירותכם כדי שתוכלו לשטוף את עיניכם ולהתרשם
+                    מהרזומה
+                    המקצועי העשיר שלנו.
+
+                </h2>
+                </p>
+            </figure>
+        </div>
+
+        <h1> למה דווקא אצלינו?</h1>
+
+        <figure>
+            <img id="type2" src="imgs/icon1.png" alt="תמונה 1">
+        </figure>
+
+        <h1> קצת על השירות שלנו</h1>
+        <h2>
+            חברת 'בלון-שלמות של שמחה ',מספקת שירותי עיצוב בלונים מיוחדים למגזר הפרטי
+            והעסקי . בנוסף
+            אצלנו ב'בלון-שלמות של שמחה ', תוכלו לעצב בעצמכם בלונים מיוחדים בהדפסה אישית של כיתובם
+            ותמונות שונות. בנוסף
+            אצלנו ב- 'בלון-שלמות של שמחה ', תוכלו לקבל שירות נדיר וייחודי של הדמיית עיצוב בלונים טרם
+            ביצוע בעיצוב עצמו
+        </h2>
+
+        <figure>
+            <img id="type2" src="imgs/icon2.png" alt="תמונה 1">
+        </figure>
+
+        <h1> האיכות שלנו</h1>
+        <h2>
+            הבלונים ב'בלון-שלמות של שמחה' חזקים ואיכותיים כדי שתוכלו לשמוח ולשמח
+            את קרוביכם הבלונים ב'בלון-שלמות של שמחה' מחזיקים זמן רב ומאפשרים ליצור איתם עיצוב מושלם
+        </h2>
+
+        <figure>
+            <img id="type2" src="imgs/icon3.png" alt="תמונה 1">
+        </figure>
+
+        <h1> המלצות</h1>
+        <h2>
+            מאות לקוחות מרוצים מהשירות האדיב והמגוון העצום שיש ב'בלון-שלמות של שמחה'<br>
+            תמר אומרת "אני הזמנתי מ'בלון-שלמות של שמחה וקבלתי את המשלוח במהירות" <br>
+            יואל אומר"השירות של ' בלון-שלמות של שמחה' ברמה גבוהה נותנים לך להרגיש את השמחה באמת עם העיצוב
+            המדהים
+            "
+        </h2>
+
+        <figure>
+            <img id="type2" src="imgs/icon4.png" alt="תמונה 1">
+        </figure>
+
+        <h1> המקצעיות</h1>
+        <h2>
+            ב'בלון-שלמות של שמחה 'יש מקצעיות הבלונים מעוצבים בצורה חזקה ויציבה שמאפשרת לעיצוב להחזיק מעמד
+            בעיצוב
+            שלו ולהראות טוב בכל מצב
+        </h2>
+
+        <figure>
+            <img id="type2" src="imgs/icon5.png" alt="תמונה 1">
+        </figure>
+
+        <h1> משלוחים</h1>
+        <h2>
+            ב'בלון-שלמות של שמחה' עושים משלוחים צוות המשלוחנים מהירים וטובים המשלוחים בכל רחבי הארץ התשלום
+            מחולק
+            לפי אזורים ומתחיל 20 שח בתוך העיר
+        </h2>
+        <div>
+            <a href="holidays.html" alt="">
+                <div id="type1" class="container">
+                    <img class="image" src="imgs/77.jpeg" alt="" style="width: 300px; height: 300px;">
+                    <div class="middle" style="width: 300px; height: 300px;">
+                        <div class="text">
+                            <h3>חגים</h3>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            <a href="Bar_Mitzvah.html" alt="">
+                <div id="type2" class="container">
+                    <img class="image" src="imgs/0001.png" alt="" style="width: 300px; height: 300px;">
+                    <div class="middle" style="width: 300px; height: 300px;">
+                        <div class="text">
+                            <h3>בר מצווה</h3>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            <a href="Bat_Mitzvah.html" alt="">
+                <div id="type1" class="container">
+                    <img class="image" src="imgs/2227.png" alt="" style="width: 300px; height: 300px;">
+                    <div class="middle" style="width: 300px; height: 300px;">
+                        <div class="text">
+                            <h3>בת מצווה</h3>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            <a href="alliance.html" alt="">
+                <div id="type2" class="container">
+                    <img class="image" src="imgs/1114.png" alt="" style="width: 300px; height: 300px;">
+                    <div class="middle" style="width: 300px; height: 300px;">
+                        <div class="text">
+                            <h3>ברית</h3>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            <a href="birthdays.html" alt="">
+                <div id="type1" class="container">
+                    <img class="image" src="imgs/4446.png" alt="" style="width: 300px; height: 300px;">
+                    <div class="middle" style="width: 300px; height: 300px;">
+                        <div class="text">
+                            <h3>ימי הולדת</h3>
+                        </div>
+                    </div>
+            </a>
+        </div>
+        <a href="gate.html" alt="">
+            <div id="type2" class="container">
+                <img class="image" src="imgs/5551.png" alt="" style="width: 300px; height: 300px;">
+                <div class="middle" style="width: 300px; height: 300px;">
+                    <div class="text">
+                        <h3>שערים</h3>
+                    </div>
+                </div>
+            </div>
+        </a>
+        </div>
+
+        <button onclick="topFunction()" id="myBtn" title="Go to top">לראש הדף</button>
+    </main>
+
+    <footer class="footer">
+        <a href="index.html">דף הבית</a><br>
+        <a href="shop.html">חנות</a><br>
+        <a href="design_types.html">סוגי עיצוב</a><br>
+        <a href="about.html">אודות</a><br>
+        <a href="contact.html">יצירת קשר</a><br>
+            <div>
+                <h3>&copy; רבקי אירום</h3>
+            </div>
+    </footer>
+    <script src="object.js"></script>
+    <script src="temp.js"></script>
+    <script src="customer.js"></script>
+    <script src="worker.js"></script>
+    <script src="product.js"></script>
+</body>
+
+</html>

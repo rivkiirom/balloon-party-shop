@@ -1,0 +1,206 @@
+    *{
+        box-sizing: border-box;
+    }
+    /* מסדר שהעמוד יעמוד מסודר וטוב */
+    body{
+        direction:rtl; /* שהכל יתחיל בצד ימין */
+        font-family: Tahoma; /* כתב מסוים */
+        margin: 0;/* שיהיה צמוד לקצוות משני הצדדים */
+    }
+  
+    #img{
+        width: 230px;
+         align-items: center;
+    }
+    a:link {/* בקישור עצמו */
+  color: white;
+  background-color: transparent;/* שהצבע רקע יהיה שקוף */
+  text-decoration: none;/* שלא יהיה להם פס מתחת לקישור*/
+    }
+
+    a:visited {/* כשלוחצים על הקישור */
+  color: white;
+  background-color: transparent;
+  text-decoration: none;
+    }
+
+    a:hover {/* כשעוברים על הקישור */
+  color: rgb(167, 81, 47);
+  background-color: transparent;
+  text-decoration: underline;
+    }
+
+    .footer{/* השכבה הלמטה של כל דף */
+    background-color:rgb(55, 63, 71); ;
+    text-align: center;
+    color: white;
+    position: sticky;
+    position: fixed;
+    bottom: 0px;
+    width: 100%;
+    height: 160px;
+    }
+    .footer1{/* השכבה הלמטה של כל דף */
+      background-color:rgb(55, 63, 71); ;
+      text-align: center;
+      color: white;
+      width: 100%;
+      height: 160px;
+      }
+
+    nav ul{/* לשור הקישורים */
+        list-style-type: none; /*  עושה שלא יהיה נקודות*/
+        margin-bottom: 0; /* mainלבין ה navשלא יהיה רווח בין ה */
+        padding: 0;/* עושה שיהיה צמוד ב2 הצדדים  */
+        display: flex; /* שלא יהיה בורות אלא שורה אחת כל הקישורים */
+    }
+
+    nav ul li{/* לקישורים בעצמם */
+        flex-grow: 1;/* שיהי מסודר בשורה אחת ישרה */
+        flex-basis: 0;/* מרוווח יותר */
+        text-align: center;/* כיתוב באמצע */
+        background-color: rgb(55, 63, 71);
+    }
+
+    nav a{/* navבקישורים שב */
+        display: block;/*תופס מקום  */
+        padding-top: 10px;/* כמה מלעמלה */
+        padding-bottom: 10px;/* כמה מלמטה */
+    }
+    #type1{/* התמונה בעצמה */
+      margin-right: 50%;
+    }
+    #type2{/* התמונה בעצמה */
+      margin-right: 25%;
+    }
+  
+    .image {
+    /* opacity: 1; */
+    display: block; /* שיהיה אחד אחרי השני מחובר */
+     width: 100%;
+     height: auto; 
+    transition: .5s ease; /* עובר איטי יותר  */
+    backface-visibility: hidden;
+    }
+ 
+    .middle {  /* הכיתוב מעל התמונה */
+    padding-top: 10px;
+    /* transition: .5s ease; */
+    opacity: 0; /* שהכיתוב לא ישאר */
+    position: absolute;/* שיהיה אחד מעל השני */
+    top: 50%;
+    text-align: center;
+    }
+  
+    .container:hover .image {
+    opacity: 0.3;  /* שיהיה שקוף */
+    }
+    
+    .container:hover .middle {
+    opacity: 1;/* שיהיה כיתוב */
+    }
+
+#conntactt{/* עיצוב בלונים*/
+  border-radius: 40px;
+  /* border: 2px solid rgb(158, 94, 34); */
+  width: 25%;
+  padding: 20px 20px 20px 20px;
+  margin: 20px 40% 20px ;
+  color: rgb(35, 38, 41);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* Add a text shadow effect */
+  font-weight: bold; /* Make the text appear thicker */
+
+}
+
+#p{
+  border: 12px;
+  border-radius: 40px;
+  border: 2px solid rgb(158, 94, 34);
+  padding: 20px 20px 20px 20px;
+  margin: 20px 25% 20px;
+}
+.pp{
+  border: 12px;
+  border-radius: 40px;
+  border: 2px solid rgb(158, 94, 34);
+  padding: 20px 20px 20px 20px;
+  margin: 20px 25% 20px;
+}
+#about{/* אודות */
+  border-radius: 40px;
+  border: 2px solid rgb(158, 94, 34);
+  background-color: white;
+  opacity: 0.5;
+  width: 50%;
+  padding: 20px 20px 20px 20px;
+  margin: 20px 25% 20px;
+  color: rgb(55, 63, 71);
+}
+
+/* למוצר */
+.product{/* למוצר שבתוך החנות */
+  border-radius: 60px;
+  box-sizing: border-box;
+  border: 2px solid rgb(158, 94, 34);
+  width: 20%;
+  height: 350px;
+  margin: 20px 25px 20px;/* divכמה רווח מכל צד מחוץ ל */
+  text-align: center;
+}
+/* למוצר */
+.p{
+ border-radius: 60px;
+ width: 100%;
+ height:100%;
+}
+
+#worker{/* עובד */
+  border-radius: 40px;
+  border: 2px solid rgb(158, 94, 34);
+  width: 25%;
+  padding: 20px 20px 20px 20px;
+  margin: 50px 40% 50px;
+  text-align:center ;
+}
+.bv{/* עדכון בלון */
+  border-radius: 40px;
+  border: 2px solid rgb(158, 94, 34);
+  width: 25%;
+  padding: 20px 20px 20px 20px;
+  margin: 50px 40% 50px;
+  text-align:center ;
+}
+
+.productss{/* למוצר שבתוך החנות */
+  display: flex;
+  text-align:center ;
+ margin-right: 10%;
+}
+
+/* כניסת משתמש */
+#work1{
+  position: absolute;
+  right: -80px;
+  transition: 0.3s;
+  padding: 15px;
+  width: 200px;
+  text-decoration: none;
+  font-size: 20px;
+  color: white;
+}
+#work1:hover {
+  right: 0;
+}
+#yy{
+  padding-right: 800px;
+  border-radius: 50px;
+  /* border :2px solid red; */
+}
+#gj{
+  text-align: center;
+  color: white;
+  background-color: transparent;/* שהצבע רקע יהיה שקוף */
+  direction:rtl; /* שהכל יתחיל בצד ימין */
+  font-family: Tahoma; /* כתב מסוים */
+  margin: 0;
+}

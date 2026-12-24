@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>עיצוב בלונים</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="temp.css">
+  <link rel="stylesheet" href="bootstrap.css">
+  <link rel="icon" type="image/x-icon" href="logo.png">
+  <style>
+    body {
+        background-image: url('imgs/imgg.jpg');
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-size: 100% 100%;
+    }
+</style>
+</head>
+
+<body onload="GetBalloon()">
+
+  <header>
+    <img src="logo.png" alt="" style="margin-left: 5px;">
+  </header>
+
+  <main>
+    <a href="shop.html"> <input class="b" type="button" value="לחזרה   "></a>
+    <div id="c">
+      <div id="conntactt">
+    <div id="odiv"></div>
+    <div class="p">
+      <form onsubmit="return flag()">
+     <p>
+       <label for="amount">כמות :</label>
+       <input id="amount" type="text" required  pattern="[0-9]" name="amount" placeholder="00000">
+     </p>
+     <p>
+       <label for="productid">id מוצר :</label>
+       <input id="productid" type="text" required name="productid" placeholder="00000">
+     </p>
+     <p>
+       <label for="city">עיר :</label>
+       <input id="city" type="text" name="city" placeholder="00000">
+     </p>
+     <p>
+       <label for="addres">כתובת :</label>
+       <input id="addres" type="text" name="addres" placeholder="00000">
+     </p>
+     <p>
+         <label for="dateTime">תאריך :</label>
+         <input id="dateTime" type="date"  onchange="validateDate()">
+     </p>
+     <input type="submit" value="שלח" onclick="sendRequestorder()">
+     <input type="reset" value="ביטול">
+  
+     <div id="res"></div>
+     <div id="r"></div>
+
+    </form>
+   </div>
+  </div>
+</div>
+  </main>
+
+  <footer class="footer1">  
+      <div>
+        <h3>&copy; רבקי אירום</h3>
+    </div>
+  </footer>
+  <script src="object.js"></script>
+  <script src="temp.js"></script>
+  <script src="customer.js"></script>
+  <script src="worker.html"></script>
+  <script src="product.js"></script>
+</body>
+
+</html>
