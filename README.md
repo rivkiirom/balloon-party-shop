@@ -14,7 +14,7 @@
 
 **לקוח (Front-end)**
 - HTML, CSS, JavaScript
-- פנייה לשרת עם קריאות REST
+- פנייה לשרת ה-API עם XMLHttpRequest
 - עיצוב מימין לשמאל (RTL)
 
 ## מה יש במערכת

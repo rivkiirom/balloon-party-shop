@@ -31,8 +31,9 @@ namespace API.Controllers
             return users;
         }
         //הכנסת זיכוי ללקוח
-        [Route("GetPromotional/{id}")]
-        public void GetPromotional(string id)
+        [HttpPost]
+        [Route("Promotional/{id}")]
+        public void Promotional(string id)
         {
             UserBL.GetPromotionalOfCustomer(id);
         }
@@ -50,8 +51,9 @@ namespace API.Controllers
             return UserBL.CustonerID(id);
         }
         //הסרת לקוח
-        [Route("GetDeleteCustomer/{id}")]
-        public int GetDeleteCustomer(string id)
+        [HttpDelete]
+        [Route("DeleteCustomer/{id}")]
+        public int DeleteCustomer(string id)
         {
           return UserBL.DeleteCustomer(id);
         }

@@ -273,7 +273,7 @@ function GetDeleteCustomer1() {
   //יצירת קריאה ח  
   let req = new XMLHttpRequest();
   //פתיחת קריאה חדשה - סוג וכתובת                                                                                                                                                 
-  req.open('get', API_URL + '/Customer/GetDeleteCustomer/' + id, true);
+  req.open('delete', API_URL + '/Customer/DeleteCustomer/' + id, true);
   //שליחת הבקשה
   req.send();
   //req.responseText קבלת התשובה למשתנה
@@ -295,7 +295,7 @@ function GetPromotional() {
   //יצירת קריאה חדשה
   let req = new XMLHttpRequest();
   //פתיחת קריאה חדשה - סוג וכתובת
-  req.open('get', API_URL + '/Customer/GetPromotional/' + id, true);
+  req.open('post', API_URL + '/Customer/Promotional/' + id, true);
   //שליחת הבקשה
   req.send();
   //req.responseText קבלת התשובה למשתנה

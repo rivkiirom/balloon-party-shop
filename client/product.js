@@ -271,9 +271,17 @@ function sendRequestorder() {
   //יצירת קריאה חדשה
   let req = new XMLHttpRequest();
   //פתיחת קריאה חדשה - סוג וכתובת
-  req.open('get', API_URL + '/Order/GetOrder/' + amount + '/' + productid + '/' + customerID + '/' + city + '/' + addres + '/' + dateTime, true);
+  req.open('post', API_URL + '/Order/AddOrder', true);
+  req.setRequestHeader('Content-Type', 'application/json');
   //שליחת הבקשה
-  req.send();
+  req.send(JSON.stringify({
+    Amount: amount,
+    ProductID: productid,
+    CustomerID: customerID,
+    City: city,
+    Address: addres,
+    DateTime: dateTime
+  }));
   //req.responseText קבלת התשובה למשתנה
   req.onload = function () {
     //הדפסת התשובה על המסך
@@ -308,9 +316,18 @@ function newBalloonDesigners() {
   //יצירת קריאה חדשה
   let req = new XMLHttpRequest();
   //פתיחת קריאה חדשה - סוג וכתובת
-  req.open('get', API_URL + '/Order/GetAddNewBalloonDesigner/' + balloonID + '/' + amount + '/' + size + '/' + price + '/' + productName + '/' + Description + '/' + EventType, true);
+  req.open('post', API_URL + '/Order/AddNewBalloonDesigner', true);
+  req.setRequestHeader('Content-Type', 'application/json');
   //שליחת הבקשה
-  req.send();
+  req.send(JSON.stringify({
+    BalloonID: balloonID,
+    Amount: amount,
+    Size: size,
+    Price: price,
+    ProductName: productName,
+    Description: Description,
+    EventType: EventType
+  }));
   //req.responseText קבלת התשובה למשתנה
   req.onload = function () {
     //הדפסת התשובה על המסך
@@ -336,9 +353,16 @@ function newBalloon() {
   let req = new XMLHttpRequest();
 
   //פתיחת קריאה חדשה - סוג וכתובת   
-  req.open('get', API_URL + '/Order/GetAddNewBalloon/' + price + '/' + size + '/' + productName + '/' + Color + '/' + UnitsInStock, true);
-  //שליחת הבקשה 
-  req.send();
+  req.open('post', API_URL + '/Order/AddNewBalloon', true);
+  req.setRequestHeader('Content-Type', 'application/json');
+  //שליחת הבקשה
+  req.send(JSON.stringify({
+    Price: price,
+    Size: size,
+    ProductName: productName,
+    Color: Color,
+    UnitsInStock: UnitsInStock
+  }));
   //req.responseText קבלת התשובה למשתנה
   req.onload = function () {
     //הדפסת התשובה על המסך
@@ -532,9 +556,17 @@ function UpdateBalloon() {
   //יצירת קריאה חדשה
   let req = new XMLHttpRequest();
   //פתיחת קריאה חדשה - סוג וכתובת   
-  req.open('get', API_URL + '/Order/GetUpdateBalloon/' + id + '/' + price + '/' + size + '/' + productName + '/' + Color + '/' + UnitsInStock, true);
-  //שליחת הבקשה 
-  req.send();
+  req.open('post', API_URL + '/Order/UpdateBalloon', true);
+  req.setRequestHeader('Content-Type', 'application/json');
+  //שליחת הבקשה
+  req.send(JSON.stringify({
+    Id: id,
+    Price: price,
+    Size: size,
+    ProductName: productName,
+    Color: Color,
+    UnitsInStock: UnitsInStock
+  }));
   //req.responseText קבלת התשובה למשתנה
   req.onload = function () {
     //הדפסת התשובה על המסך
@@ -589,9 +621,19 @@ function UpdateBalloonDesigner() {
   //יצירת קריאה חדשה
   let req = new XMLHttpRequest();
   //פתיחת קריאה חדשה - סוג וכתובת   
-  req.open('get', API_URL + '/Order/GetUpdateBalloonDesigner/' + balloonID + '/' + amount + '/' + id + '/' + price + '/' + size + '/' + productName + '/' + EventType + '/' + Description, true);
-  //שליחת הבקשה 
-  req.send();
+  req.open('post', API_URL + '/Order/UpdateBalloonDesigner', true);
+  req.setRequestHeader('Content-Type', 'application/json');
+  //שליחת הבקשה
+  req.send(JSON.stringify({
+    BalloonID: balloonID,
+    Amount: amount,
+    Id: id,
+    Price: price,
+    Size: size,
+    ProductName: productName,
+    EventType: EventType,
+    Description: Description
+  }));
   //req.responseText קבלת התשובה למשתנה
   req.onload = function () {
     //הדפסת התשובה על המסך
@@ -605,7 +647,7 @@ function SubBalloon(id) {
   //יצירת קריאה חדשה
   let req = new XMLHttpRequest();
   //פתיחת קריאה חדשה - סוג וכתובת
-  req.open('get', API_URL + '/Order/GetRemoveBalloon/' + id, true);
+  req.open('delete', API_URL + '/Order/RemoveBalloon/' + id, true);
   //שליחת הבקשה
   req.send();
   //req.responseText קבלת התשובה למשתנה

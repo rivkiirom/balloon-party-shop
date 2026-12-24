@@ -50,17 +50,19 @@ namespace API.Controllers
             return balloon;
         }
         //הוספת מוצר בלון חדש
-        [Route("GetAddNewBalloon/{price}/{size}/{productName}/{Color}/{UnitsInStock}")]
-        public void GetAddNewBalloon(double price, double size, string productName, string Color, int UnitsInStock)
+        [HttpPost]
+        [Route("AddNewBalloon")]
+        public void AddNewBalloon([FromBody] BalloonRequest r)
         {
-            ProductsBL.AddNewBalloon(new Balloon(price, size, productName, Color, UnitsInStock));
+            ProductsBL.AddNewBalloon(new Balloon(r.Price, r.Size, r.ProductName, r.Color, r.UnitsInStock));
         }
         //הוספת מוצר עיצוב בלון חדש
-        [Route("GetAddNewBalloonDesigner/{balloonID}/{amount}/{size}/{price}/{productName}/{Description}/{EventType}")]
-        public void GetAddNewBalloonDesigner(string balloonID, string amount, double size, double price, string productName, string Description, string EventType)
+        [HttpPost]
+        [Route("AddNewBalloonDesigner")]
+        public void AddNewBalloonDesigner([FromBody] BalloonDesignerRequest r)
         {
-            int balloonDesignerId = ProductsBL.addBalloonDsesigner(new Balloon_designer(price, size, productName, Description, EventType));
-             ProductsBL.AddNewBalloonDesigner(balloonDesignerId, balloonID, amount);
+            int balloonDesignerId = ProductsBL.addBalloonDsesigner(new Balloon_designer(r.Price, r.Size, r.ProductName, r.Description, r.EventType));
+            ProductsBL.AddNewBalloonDesigner(balloonDesignerId, r.BalloonID, r.Amount);
         }
         //בדיקה האם ההזמנה נשלחה
         [Route("GetIsSent/{productID}")]
@@ -69,8 +71,9 @@ namespace API.Controllers
             return OrderBL.ISent(productID);
         } 
         //עדכון שנשלח
-        [Route("GetUpdateSent/{productID}")]
-        public void GetUpdateSent(int productID)
+        [HttpPost]
+        [Route("UpdateSent/{productID}")]
+        public void UpdateSent(int productID)
         {
             OrderBL.updateSend(productID);
         } 
@@ -84,14 +87,15 @@ namespace API.Controllers
             return order;
         }
         //הזמנת מוצר
-        [Route("GetOrder/{amount}/{productID}/{customerID}/{city}/{addres}/{dateTime}")]
-        public int GetOrder(int amount, int productID, int customerID, string city, string addres, DateTime dateTime)
+        [HttpPost]
+        [Route("AddOrder")]
+        public int AddOrder([FromBody] OrderRequest r)
         {
             //עדכון מלאי
-            if (ProductsBL.orders(productID, amount) == 0)
+            if (r == null || ProductsBL.orders(r.ProductID, r.Amount) == 0)
                 return 0;
-            int oredrId = ProductsBL.addOrder(new Order(customerID, city, addres, dateTime));
-            return ProductsBL.AddOrder(oredrId, productID, amount);
+            int oredrId = ProductsBL.addOrder(new Order(r.CustomerID, r.City, r.Address, r.DateTime));
+            return ProductsBL.AddOrder(oredrId, r.ProductID, r.Amount);
         }
         //הסרת מוצר
         [Route("GettableBalloon")]
@@ -100,16 +104,18 @@ namespace API.Controllers
             return ProductsBL.GetAllBalloon();
         }
         //הסרת מוצר
-        [Route("GetRemoveBalloon/{id}")]
-        public int GetRemoveBalloon(int id)
+        [HttpDelete]
+        [Route("RemoveBalloon/{id}")]
+        public int RemoveBalloon(int id)
         {
            return ProductsBL.SubNewBalloon(id);
         }
         //עדכון מוצר בלון
-        [Route("GetUpdateBalloon/{id}/{price}/{size}/{productName}/{Color}/{UnitsInStock}")]
-        public void GetUpdateBalloon(int id,double price,double size,string productName,string Color,int UnitsInStock)
+        [HttpPost]
+        [Route("UpdateBalloon")]
+        public void UpdateBalloon([FromBody] BalloonRequest r)
         {
-             ProductsBL.UpdateBalloon(new Balloon( id,  price,  size,    Color,  UnitsInStock, productName));
+             ProductsBL.UpdateBalloon(new Balloon(r.Id, r.Price, r.Size, r.Color, r.UnitsInStock, r.ProductName));
         }
         // id קבלת פרטי הבלון לפי
         [Route("GetBalloon/{id}")]
@@ -118,10 +124,11 @@ namespace API.Controllers
             return ProductsBL.BalloonID(id);
         }
         //עדכון מוצר עיצוב בלונים
-        [Route("GetUpdateBalloonDesigner/{balloonID}/{amount}/{id}/{price}/{size}/{productName}/{EventType}/{Description}")]
-        public void GetUpdateBalloonDesigner(string balloonID, string amount, int id, double price, double size, string productName, string EventType, string Description)
+        [HttpPost]
+        [Route("UpdateBalloonDesigner")]
+        public void UpdateBalloonDesigner([FromBody] BalloonDesignerRequest r)
         {
-            ProductsBL.UpdateBalloonDesigner(new Balloon_designer(size, price, productName, id , Description, EventType), balloonID,  amount);
+            ProductsBL.UpdateBalloonDesigner(new Balloon_designer(r.Size, r.Price, r.ProductName, r.Id, r.Description, r.EventType), r.BalloonID, r.Amount);
         }      
         // id קבלת פרטי העיצוב בלונים לפי
         [Route("GetBalloonDesigner/{id}")]
@@ -130,5 +137,40 @@ namespace API.Controllers
            DTO.Balloon_designer u= ProductsBL.BalloonDesignerID(id);
             return u;
         }
-    } 
+    }
+
+    //גוף הבקשה להוספה/עדכון של בלון
+    public class BalloonRequest
+    {
+        public int Id { get; set; }
+        public double Price { get; set; }
+        public double Size { get; set; }
+        public string ProductName { get; set; }
+        public string Color { get; set; }
+        public int UnitsInStock { get; set; }
+    }
+
+    //גוף הבקשה להוספה/עדכון של עיצוב בלונים
+    public class BalloonDesignerRequest
+    {
+        public int Id { get; set; }
+        public string BalloonID { get; set; }
+        public string Amount { get; set; }
+        public double Price { get; set; }
+        public double Size { get; set; }
+        public string ProductName { get; set; }
+        public string Description { get; set; }
+        public string EventType { get; set; }
+    }
+
+    //גוף הבקשה להזמנה
+    public class OrderRequest
+    {
+        public int Amount { get; set; }
+        public int ProductID { get; set; }
+        public int CustomerID { get; set; }
+        public string City { get; set; }
+        public string Address { get; set; }
+        public DateTime DateTime { get; set; }
+    }
 }

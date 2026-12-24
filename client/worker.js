@@ -288,7 +288,7 @@ function GetAllOrder() {
 //מעדכנת בC# שההזמנה נשלחה
 function udateSent(id) {
   let req = new XMLHttpRequest()
-  req.open('get', API_URL + '/Order/GetUpdateSent/' + id, true)
+  req.open('post', API_URL + '/Order/UpdateSent/' + id, true)
   req.send()
   req.onload = function () {
     window.location.href = "salary.html";
@@ -304,9 +304,10 @@ function GetSalary() {
 
   let req = new XMLHttpRequest();
   //פתיחת קריאה חדשה - סוג וכתובת
-  req.open('get', API_URL + '/worker/GetEnterSalaryOfWorker/' + id + '/' + hour, true);
+  req.open('post', API_URL + '/worker/EnterSalaryOfWorker/' + id, true);
+  req.setRequestHeader('Content-Type', 'application/json');
   //שליחת הבקשה
-  req.send();
+  req.send(JSON.stringify({ Hour: hour }));
   //req.responseText קבלת התשובה למשתנה
   req.onload = function () {
     //הדפסת התשובה על המסך
@@ -415,7 +416,7 @@ function GetDeleteWorker() {
   //יצירת קריאה ח  
   let req = new XMLHttpRequest();
   //פתיחת קריאה חדשה - סוג וכתובת                                                                                                                                                 
-  req.open('get', API_URL + '/worker/GetDeleteWorker/' + id, true);
+  req.open('delete', API_URL + '/worker/DeleteWorker/' + id, true);
   //שליחת הבקשה
   req.send();
   //req.responseText קבלת התשובה למשתנה

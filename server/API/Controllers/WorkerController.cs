@@ -48,11 +48,12 @@ namespace API.Controllers
             //החזרת התשובה למשתשמש
             return salary;
         }
-        //החזרת משכורת העובד
-        [Route("GetEnterSalaryOfWorker/{id}/{hour}")]
-        public void GetEnterSalaryOfWorker(string id, float hour)
+        //הכנסת שעות העובד (השעות בגוף הבקשה, כי מספר עם נקודה בכתובת לא עובר ב-IIS)
+        [HttpPost]
+        [Route("EnterSalaryOfWorker/{id}")]
+        public void EnterSalaryOfWorker(string id, [FromBody] HoursRequest r)
         {
-            UserBL.GetEnterSalaryWorker(id, hour);
+            UserBL.GetEnterSalaryWorker(id, r == null ? 0 : r.Hour);
         }
         //עדכון פרטי העובד
         [HttpPost]
@@ -68,10 +69,17 @@ namespace API.Controllers
             return UserBL.WorkerID(id);
         }
         //הסרת עובד
-        [Route("GetDeleteWorker/{id}")]
-        public int GetDeleteWorker(string id)
+        [HttpDelete]
+        [Route("DeleteWorker/{id}")]
+        public int DeleteWorker(string id)
         {
             return UserBL.DeleteWorker(id);
         }
+    }
+
+    //גוף הבקשה לדיווח שעות
+    public class HoursRequest
+    {
+        public float Hour { get; set; }
     }
 }
