@@ -16,8 +16,8 @@ namespace DAL
     {
         public Product()
         {
-            this.Ballons = new HashSet<Ballon>();
-            this.BallonDesigners = new HashSet<BallonDesigner>();
+            this.Balloons = new HashSet<Balloon>();
+            this.BalloonDesigners = new HashSet<BalloonDesigner>();
             this.OrdersDetails = new HashSet<OrdersDetail>();
         }
     
@@ -27,8 +27,8 @@ namespace DAL
         public int ProductTypeID { get; set; }
         public string ProductName { get; set; }
     
-        public virtual ICollection<Ballon> Ballons { get; set; }
-        public virtual ICollection<BallonDesigner> BallonDesigners { get; set; }
+        public virtual ICollection<Balloon> Balloons { get; set; }
+        public virtual ICollection<BalloonDesigner> BalloonDesigners { get; set; }
         public virtual ICollection<OrdersDetail> OrdersDetails { get; set; }
         public virtual ProductsType ProductsType { get; set; }
     }

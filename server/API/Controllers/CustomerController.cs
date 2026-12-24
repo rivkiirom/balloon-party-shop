@@ -50,10 +50,10 @@ namespace API.Controllers
             return UserBL.CustonerID(id);
         }
         //הסרת לקוח
-        [Route("GetDelateCustomer/{id}")]
-        public int GetDelateCustomer(string id)
+        [Route("GetDeleteCustomer/{id}")]
+        public int GetDeleteCustomer(string id)
         {
-          return UserBL.DelateCustomer(id);
+          return UserBL.DeleteCustomer(id);
         }
         //הזמנות של לקוח
         [Route("GetOrdersDetailc/{id}")]

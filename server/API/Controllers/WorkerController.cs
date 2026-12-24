@@ -68,10 +68,10 @@ namespace API.Controllers
             return UserBL.WorkerID(id);
         }
         //הסרת עובד
-        [Route("GetDelateWorker/{id}")]
-        public int GetDelateWorker(string id)
+        [Route("GetDeleteWorker/{id}")]
+        public int GetDeleteWorker(string id)
         {
-            return UserBL.DelateWorker(id);
+            return UserBL.DeleteWorker(id);
         }
     }
 }

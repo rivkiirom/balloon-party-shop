@@ -25,9 +25,9 @@ namespace DAL
             throw new UnintentionalCodeFirstException();
         }
     
-        public DbSet<Ballon> Ballons { get; set; }
-        public DbSet<BallonDesigner> BallonDesigners { get; set; }
-        public DbSet<BallonDesignerDetail> BallonDesignerDetails { get; set; }
+        public DbSet<Balloon> Balloons { get; set; }
+        public DbSet<BalloonDesigner> BalloonDesigners { get; set; }
+        public DbSet<BalloonDesignerDetail> BalloonDesignerDetails { get; set; }
         public DbSet<Customer> Customers { get; set; }
         public DbSet<Order> Orders { get; set; }
         public DbSet<OrdersDetail> OrdersDetails { get; set; }

@@ -12,19 +12,19 @@ namespace DAL
     using System;
     using System.Collections.Generic;
     
-    public partial class Ballon
+    public partial class BalloonDesigner
     {
-        public Ballon()
+        public BalloonDesigner()
         {
-            this.BallonDesignerDetails = new HashSet<BallonDesignerDetail>();
+            this.BalloonDesignerDetails = new HashSet<BalloonDesignerDetail>();
         }
     
         public int ID { get; set; }
         public int ProductID { get; set; }
-        public string Color { get; set; }
-        public int UnitsInStock { get; set; }
+        public string Description { get; set; }
+        public string EventType { get; set; }
     
         public virtual Product Product { get; set; }
-        public virtual ICollection<BallonDesignerDetail> BallonDesignerDetails { get; set; }
+        public virtual ICollection<BalloonDesignerDetail> BalloonDesignerDetails { get; set; }
     }
 }

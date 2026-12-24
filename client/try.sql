@@ -64,31 +64,31 @@ CREATE TABLE [dbo].[OrdersDetails]
     CONSTRAINT [FK_OrdersDetails_ToProduct] FOREIGN KEY ([ProductID]) REFERENCES [Product]([ID]), 
     CONSTRAINT [FK_OrdersDetails_ToOrder] FOREIGN KEY ([OrderID]) REFERENCES [Orders]([Id])
 );
-CREATE TABLE [dbo].[BallonDesigner]
+CREATE TABLE [dbo].[BalloonDesigner]
 (
     [ID] INT NOT NULL PRIMARY KEY IDENTITY(1,1),
     [ProductID] INT NOT NULL, 
     [Description] VARCHAR(50) NOT NULL, 
     [EventType] VARCHAR(50) NOT NULL, 
-    CONSTRAINT [FK_BallonDesigner_ToProduct] FOREIGN KEY ([ProductID]) REFERENCES [Product]([ID]), 
+    CONSTRAINT [FK_BalloonDesigner_ToProduct] FOREIGN KEY ([ProductID]) REFERENCES [Product]([ID]), 
 );
 
-CREATE TABLE [dbo].[Ballon] (
+CREATE TABLE [dbo].[Balloon] (
     [ID]     INT NOT NULL PRIMARY KEY IDENTITY(1,1),
     [ProductID] INT NOT NULL,
     [Color]        VARCHAR (50) NOT NULL,
     [UnitsInStock] INT          NOT NULL,
-    CONSTRAINT [FK_Ballon_ToProducts] FOREIGN KEY ([ProductID]) REFERENCES [Product]([ID])
+    CONSTRAINT [FK_Balloon_ToProducts] FOREIGN KEY ([ProductID]) REFERENCES [Product]([ID])
 );
 
-CREATE TABLE [dbo].[BallonDesignerDetails]
+CREATE TABLE [dbo].[BalloonDesignerDetails]
 (
 	[Id] INT NOT NULL PRIMARY KEY IDENTITY(1,1), 
-    [BallonDdesignerID] INT NOT NULL, 
-    [BallonID] INT NOT NULL, 
+    [BalloonDdesignerID] INT NOT NULL, 
+    [BalloonID] INT NOT NULL, 
     [Amount] INT NOT NULL, 
-    CONSTRAINT [FK_BallonDesignerDetails_ToBallon] FOREIGN KEY ([BallonID]) REFERENCES [Ballon]([ID]), 
-    CONSTRAINT [FK_BallonDesignerDetails_ToBallonDdesigner] FOREIGN KEY ( [BallonDdesignerID] ) REFERENCES [BallonDesigner]([ID]),
+    CONSTRAINT [FK_BalloonDesignerDetails_ToBalloon] FOREIGN KEY ([BalloonID]) REFERENCES [Balloon]([ID]), 
+    CONSTRAINT [FK_BalloonDesignerDetails_ToBalloonDdesigner] FOREIGN KEY ( [BalloonDdesignerID] ) REFERENCES [BalloonDesigner]([ID]),
 );
 CREATE TABLE [dbo].[Customer] (
     [Id]         INT          IDENTITY (1, 1) NOT NULL,

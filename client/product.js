@@ -1,7 +1,7 @@
 //קבלת טבלת כל עיצובי הבלונים
 function GetAllBalloon_designer() {
   let req = new XMLHttpRequest()
-  req.open('get', 'https://localhost:44321/api/order/GetAllBalloon_designer/', true)
+  req.open('get', API_URL + '/order/GetAllBalloon_designer/', true)
   req.send()
   req.onload = function () {
 
@@ -78,7 +78,7 @@ function GetAllBalloon_designer() {
 function GetAllBalloond() {
   let req = new XMLHttpRequest()
   let id = localStorage.getItem('productid');
-  req.open('get', 'https://localhost:44321/api/order/GetAllBalloond/' + id, true)
+  req.open('get', API_URL + '/order/GetAllBalloond/' + id, true)
   req.send()
   req.onload = function () {
 
@@ -131,7 +131,7 @@ function GetAllBalloond() {
       r.appendChild(d1)
 
       d1 = document.createElement('td');
-      d1.innerHTML = users[i].BallonId
+      d1.innerHTML = users[i].BalloonId
       r.appendChild(d1)
 
       d1 = document.createElement('td');
@@ -165,7 +165,7 @@ function GetAllBalloond() {
 function GetAllBalloon() {
   let req = new XMLHttpRequest()
   let id = localStorage.getItem('productid');
-  req.open('get', 'https://localhost:44321/api/order/GetAllBalloon/', true)
+  req.open('get', API_URL + '/order/GetAllBalloon/', true)
   req.send()
   req.onload = function () {
 
@@ -218,7 +218,7 @@ function GetAllBalloon() {
       r.appendChild(d1)
 
       d1 = document.createElement('td');
-      d1.innerHTML = users[i].BallonId
+      d1.innerHTML = users[i].BalloonId
       r.appendChild(d1)
 
       d1 = document.createElement('td');
@@ -271,7 +271,7 @@ function sendRequestorder() {
   //יצירת קריאה חדשה
   let req = new XMLHttpRequest();
   //פתיחת קריאה חדשה - סוג וכתובת
-  req.open('get', 'https://localhost:44321/api/Order/GetOrder/' + amount + '/' + productid + '/' + customerID + '/' + city + '/' + addres + '/' + dateTime, true);
+  req.open('get', API_URL + '/Order/GetOrder/' + amount + '/' + productid + '/' + customerID + '/' + city + '/' + addres + '/' + dateTime, true);
   //שליחת הבקשה
   req.send();
   //req.responseText קבלת התשובה למשתנה
@@ -287,7 +287,7 @@ function sendRequestorder() {
   }
 }
 //מוצר חדש בלון עיצוב אפשרות רק למנהל
-function newBallonDesigners() {
+function newBalloonDesigners() {
   let allCount = "";
   let allBalloonId = "";
   var x = document.getElementById('odiv5');
@@ -298,7 +298,7 @@ function newBallonDesigners() {
       allBalloonId += x.children[0].children[i].children[1].childNodes[0].nodeValue + ",";
     }
   }
-  let ballonID = allBalloonId;
+  let balloonID = allBalloonId;
   let amount = allCount;
   let size = document.getElementById("size").value;
   let price = document.getElementById("price").value;
@@ -308,7 +308,7 @@ function newBallonDesigners() {
   //יצירת קריאה חדשה
   let req = new XMLHttpRequest();
   //פתיחת קריאה חדשה - סוג וכתובת
-  req.open('get', 'https://localhost:44321/api/Order/GetAddNewBallonDesigner/' + ballonID + '/' + amount + '/' + size + '/' + price + '/' + productName + '/' + Description + '/' + EventType, true);
+  req.open('get', API_URL + '/Order/GetAddNewBalloonDesigner/' + balloonID + '/' + amount + '/' + size + '/' + price + '/' + productName + '/' + Description + '/' + EventType, true);
   //שליחת הבקשה
   req.send();
   //req.responseText קבלת התשובה למשתנה
@@ -319,7 +319,7 @@ function newBallonDesigners() {
   }
 }
 //מוצר חדש בלון אפשרות רק למנהל
-function newBallon() {
+function newBalloon() {
   //שליפת השם לשליחה
   let size = document.querySelector("#ssize").value;
   let price = document.querySelector("#pprice").value;
@@ -336,7 +336,7 @@ function newBallon() {
   let req = new XMLHttpRequest();
 
   //פתיחת קריאה חדשה - סוג וכתובת   
-  req.open('get', 'https://localhost:44321/api/Order/GetAddNewBallon/' + price + '/' + size + '/' + productName + '/' + Color + '/' + UnitsInStock, true);
+  req.open('get', API_URL + '/Order/GetAddNewBalloon/' + price + '/' + size + '/' + productName + '/' + Color + '/' + UnitsInStock, true);
   //שליחת הבקשה 
   req.send();
   //req.responseText קבלת התשובה למשתנה
@@ -350,7 +350,7 @@ function newBallon() {
 //קבלת כל המוצרים
 function Subproduct() {
   let req = new XMLHttpRequest()
-  req.open('get', 'https://localhost:44321/api/Order/GetAllProducts/', true)
+  req.open('get', API_URL + '/Order/GetAllProducts/', true)
   req.send()
   req.onload = function () {
 
@@ -396,7 +396,7 @@ function Subproduct() {
       let checkbox = document.createElement("INPUT");
       checkbox.type = "checkbox";
       checkbox.addEventListener('click', () => {
-        SubBallon(users[i].ID)
+        SubBalloon(users[i].ID)
       })
       checkbox.checked = users[i]["הסרה"];
       r.appendChild(checkbox);
@@ -429,7 +429,7 @@ function Subproduct() {
 //קבלת טבלת כל הבלונים להזמנה
 function GetBalloon() {
   let req = new XMLHttpRequest()
-  req.open('get', 'https://localhost:44321/api/order/GetAllBalloon/', true)
+  req.open('get', API_URL + '/order/GetAllBalloon/', true)
   req.send()
   req.onload = function () {
 
@@ -479,7 +479,7 @@ function GetBalloon() {
       r.appendChild(d1)
 
       d1 = document.createElement('td');
-      d1.innerHTML = users[i].BallonId
+      d1.innerHTML = users[i].BalloonId
       r.appendChild(d1)
 
       d1 = document.createElement('td');
@@ -505,11 +505,11 @@ function GetBalloon() {
   }
 }
 //לעדכון בלון
-function Get_Ballon() {
+function Get_Balloon() {
   let id = document.querySelector("#ii").value;
   localStorage.setItem('product', id);
   let req = new XMLHttpRequest();
-  req.open('get', 'https://localhost:44321/api/Order/GetBallon/' + id, true)
+  req.open('get', API_URL + '/Order/GetBalloon/' + id, true)
   req.send();
   req.onload = function () {
     product = JSON.parse(req.response);
@@ -522,7 +522,7 @@ function Get_Ballon() {
   return false;
 }
 //עדכון פרטי הבלון
-function UpdateBallon() {
+function UpdateBalloon() {
   let id = localStorage.getItem('product');
   let size = document.querySelector("#si").value;
   let price = document.querySelector("#pr").value;
@@ -532,7 +532,7 @@ function UpdateBallon() {
   //יצירת קריאה חדשה
   let req = new XMLHttpRequest();
   //פתיחת קריאה חדשה - סוג וכתובת   
-  req.open('get', 'https://localhost:44321/api/Order/GetUpdateBallon/' + id + '/' + price + '/' + size + '/' + productName + '/' + Color + '/' + UnitsInStock, true);
+  req.open('get', API_URL + '/Order/GetUpdateBalloon/' + id + '/' + price + '/' + size + '/' + productName + '/' + Color + '/' + UnitsInStock, true);
   //שליחת הבקשה 
   req.send();
   //req.responseText קבלת התשובה למשתנה
@@ -544,12 +544,12 @@ function UpdateBallon() {
   return false;
 }
 //לעדכון עיצוב בלונים
-function GetBallonDesigner() {
+function GetBalloonDesigner() {
   let id = document.querySelector("#ik").value;
   localStorage.setItem('productid', id);
   let req = new XMLHttpRequest();
   GetAllBalloond();
-  req.open('get', 'https://localhost:44321/api/Order/GetBallonDesigner/' + id, true)
+  req.open('get', API_URL + '/Order/GetBalloonDesigner/' + id, true)
   req.send();
   req.onload = function () {
     product = JSON.parse(req.response);
@@ -563,7 +563,7 @@ function GetBallonDesigner() {
   return false;
 }
 //עדכון פרטי עיצוב בלונים
-function UpdateBallonDesigner() {
+function UpdateBalloonDesigner() {
   let allCount = "";
   let allBalloonId = "";
   var x = document.getElementById('odiv5');
@@ -574,10 +574,10 @@ function UpdateBallonDesigner() {
       allBalloonId += x.children[0].children[i].children[1].childNodes[0].nodeValue + ",";
     }
   }
-  let ballonID = allBalloonId;
+  let balloonID = allBalloonId;
   let amount = allCount;
-  if (ballonID == "") {
-    ballonID = "0";
+  if (balloonID == "") {
+    balloonID = "0";
     amount = "0";
   }
   let id = localStorage.getItem('productid');
@@ -589,7 +589,7 @@ function UpdateBallonDesigner() {
   //יצירת קריאה חדשה
   let req = new XMLHttpRequest();
   //פתיחת קריאה חדשה - סוג וכתובת   
-  req.open('get', 'https://localhost:44321/api/Order/GetUpdateBallonDesigner/' + ballonID + '/' + amount + '/' + id + '/' + price + '/' + size + '/' + productName + '/' + EventType + '/' + Description, true);
+  req.open('get', API_URL + '/Order/GetUpdateBalloonDesigner/' + balloonID + '/' + amount + '/' + id + '/' + price + '/' + size + '/' + productName + '/' + EventType + '/' + Description, true);
   //שליחת הבקשה 
   req.send();
   //req.responseText קבלת התשובה למשתנה
@@ -601,11 +601,11 @@ function UpdateBallonDesigner() {
   return false;
 }
 //הסרת מוצר אפשרות רק למנהל
-function SubBallon(id) {
+function SubBalloon(id) {
   //יצירת קריאה חדשה
   let req = new XMLHttpRequest();
   //פתיחת קריאה חדשה - סוג וכתובת
-  req.open('get', 'https://localhost:44321/api/Order/GetRemoveBallon/' + id, true);
+  req.open('get', API_URL + '/Order/GetRemoveBalloon/' + id, true);
   //שליחת הבקשה
   req.send();
   //req.responseText קבלת התשובה למשתנה
@@ -624,15 +624,15 @@ function SubBallon(id) {
   return false;
 }
 //קבלת טבלת בלונים כולל כמות במלאי
-function GettableBallon() {
+function GettableBalloon() {
   document.getElementById('bal').innerHTML = "";
 
   let req = new XMLHttpRequest()
-  req.open('get', 'https://localhost:44321/api/Order/GettableBallon', true)
+  req.open('get', API_URL + '/Order/GettableBalloon', true)
   req.send()
   req.onload = function () {
 
-    ballon = JSON.parse(req.response);
+    balloon = JSON.parse(req.response);
 
     let table = document.createElement('table')
     table.setAttribute('class', 'table table-dark table-bordered table-hover')
@@ -672,41 +672,41 @@ function GettableBallon() {
     table.appendChild(r)
 
     //שורות תוכן
-    for (let i = 0; i < ballon.length; i++) {
+    for (let i = 0; i < balloon.length; i++) {
       let r = document.createElement('tr');
       //עמודות תוכן
 
       let d1 = document.createElement('td');
-      d1.innerHTML = ballon[i].ProductID
+      d1.innerHTML = balloon[i].ProductID
       r.appendChild(d1)
 
       d1 = document.createElement('td');
-      d1.innerHTML = ballon[i].BallonId
+      d1.innerHTML = balloon[i].BalloonId
       r.appendChild(d1)
 
       d1 = document.createElement('td');
-      d1.innerHTML = ballon[i].ProductName
+      d1.innerHTML = balloon[i].ProductName
       r.appendChild(d1)
 
       d1 = document.createElement('td');
-      d1.innerHTML = ballon[i].Size
+      d1.innerHTML = balloon[i].Size
       r.appendChild(d1)
 
       d1 = document.createElement('td');
-      d1.innerHTML = ballon[i].Price
+      d1.innerHTML = balloon[i].Price
       r.appendChild(d1)
 
       d1 = document.createElement('td');
-      d1.style.backgroundColor = ballon[i].Color
+      d1.style.backgroundColor = balloon[i].Color
       r.appendChild(d1)
-      if (ballon[i].UnitsInStock < 100) {
+      if (balloon[i].UnitsInStock < 100) {
         d1 = document.createElement('td');
         d1.innerHTML = " אזל מהמלאי הכמת קטנה מ100"
         r.appendChild(d1)
       }
       else {
         d1 = document.createElement('td');
-        d1.innerHTML = ballon[i].UnitsInStock
+        d1.innerHTML = balloon[i].UnitsInStock
         r.appendChild(d1)
       }
 

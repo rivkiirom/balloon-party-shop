@@ -22,7 +22,7 @@ function sendRequestnewcustomer() {
     let req = new XMLHttpRequest();
     //פתיחת קריאה חדשה - סוג וכתובת                                                                                                                        
     //הסיסמה נשלחת בגוף הבקשה (POST) ולא בכתובת
-    req.open('post', 'https://localhost:44321/api/Customer/AddNewUser', true);
+    req.open('post', API_URL + '/Customer/AddNewUser', true);
     req.setRequestHeader('Content-Type', 'application/json');
     //שליחת הבקשה
     req.send(JSON.stringify({
@@ -55,7 +55,7 @@ function sendRequestnewcustomer() {
 function GetAllCustomer() {
   document.getElementById('odiv11').innerHTML = "";
   let req = new XMLHttpRequest()
-  req.open('get', 'https://localhost:44321/api/Customer/GetAllUsers/', true)
+  req.open('get', API_URL + '/Customer/GetAllUsers/', true)
   req.send()
   req.onload = function () {
 
@@ -173,7 +173,7 @@ function UpdateCustomer() {
     window.location.href = "index.html"
   }
   let req = new XMLHttpRequest();
-  req.open('get', 'https://localhost:44321/api/Customer/GetCustomer/' + id, true)
+  req.open('get', API_URL + '/Customer/GetCustomer/' + id, true)
   req.send();
   req.onload = function () {
     if (id != null) {
@@ -241,7 +241,7 @@ function sendUpdatecustomer() {
     //יצירת קריאה ח
     let req = new XMLHttpRequest();
     //הסיסמה נשלחת בגוף הבקשה (POST) ולא בכתובת
-    req.open('post', 'https://localhost:44321/api/Customer/UpdateCustomer/' + identity, true);
+    req.open('post', API_URL + '/Customer/UpdateCustomer/' + identity, true);
     req.setRequestHeader('Content-Type', 'application/json');
     //שליחת הבקשה
     req.send(JSON.stringify({
@@ -267,13 +267,13 @@ function sendUpdatecustomer() {
   }
 }
 //הסרת לקוח
-function GetDelateCustomer1() {
+function GetDeleteCustomer1() {
   let id = document.querySelector("#idcc").value;
   //  alert("אנא התחבר ולאחר מכן נסה שוב!")
   //יצירת קריאה ח  
   let req = new XMLHttpRequest();
   //פתיחת קריאה חדשה - סוג וכתובת                                                                                                                                                 
-  req.open('get', 'https://localhost:44321/api/Customer/GetDelateCustomer/' + id, true);
+  req.open('get', API_URL + '/Customer/GetDeleteCustomer/' + id, true);
   //שליחת הבקשה
   req.send();
   //req.responseText קבלת התשובה למשתנה
@@ -295,7 +295,7 @@ function GetPromotional() {
   //יצירת קריאה חדשה
   let req = new XMLHttpRequest();
   //פתיחת קריאה חדשה - סוג וכתובת
-  req.open('get', 'https://localhost:44321/api/Customer/GetPromotional/' + id, true);
+  req.open('get', API_URL + '/Customer/GetPromotional/' + id, true);
   //שליחת הבקשה
   req.send();
   //req.responseText קבלת התשובה למשתנה
@@ -313,7 +313,7 @@ function Ordersc() {
     return false;
   }
   let req = new XMLHttpRequest()
-  req.open('get', 'https://localhost:44321/api/Customer/GetOrdersc/' + id, true)
+  req.open('get', API_URL + '/Customer/GetOrdersc/' + id, true)
   req.send()
   req.onload = function () {
     if (req.response == null)
@@ -326,7 +326,7 @@ function Ordersc() {
 
 function Getstring(id) {
   let req = new XMLHttpRequest()
-  req.open('get', 'https://localhost:44321/api/Customer/GetproductID/' + id, true)
+  req.open('get', API_URL + '/Customer/GetproductID/' + id, true)
   req.send()
   req.onload = function () {
     return req.responseText
@@ -336,7 +336,7 @@ function Getstring(id) {
 function GetAllOrderOfCustomer() {
   let id = localStorage.getItem('id')
   let req = new XMLHttpRequest()
-  req.open('get', 'https://localhost:44321/api/Customer/GetOrdersDetailc/' + id, true)
+  req.open('get', API_URL + '/Customer/GetOrdersDetailc/' + id, true)
   req.send()
   req.onload = function () {
     if (req.response == null)

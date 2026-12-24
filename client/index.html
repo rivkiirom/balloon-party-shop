@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="he" dir="rtl">
 
 <head>
     <meta charset="UTF-8">
@@ -38,7 +38,7 @@
             <h2>
 משתמש יקר הצאתך מהאתר אנא לחץ להתנתקות</h2>  <input type="button" class="b" value="להתנתקות לחץ" onclick="cleanLocalStorage()">
         </div>
-                        <h1>שמחים עם <br>אירועי 2023 </h1> 
+                        <h1>שמחים איתכם <br>בכל אירוע</h1>
                     </div>
                 </div>
                 <div id="work1">
@@ -46,16 +46,16 @@
                         <form onsubmit="return flag()">
                             <div>
                                 <p>
-                                    <label for="sm"> שם מלא :</label>
-                                    <input type="text" id="name" name="name" placeholder="ישראל ישראלי">
+                                    <label for="name">שם פרטי :</label>
+                                    <input type="text" id="name" name="name" placeholder="ישראל">
                                 </p>
                                 <p>
-                                    <label for="sm"> שם מלא :</label>
-                                    <input type="text" id="lastname" name="name" placeholder="ישראל ישראלי">
+                                    <label for="lastname">שם משפחה :</label>
+                                    <input type="text" id="lastname" name="name" placeholder="ישראלי">
                                 </p>
                                 <p>
-                                    <label for="sm">סיסמא :</label>
-                                    <input id="password" type="password" required  pattern="[0-9]{9}" name="name" placeholder="זהו שדה חובה!">
+                                    <label for="password">סיסמא :</label>
+                                    <input id="password" type="password" required  pattern="[0-9]{9}" name="name" placeholder="9 ספרות">
                                 </p>
 
                                 <input type="reset" value="ביטול">
@@ -233,6 +233,7 @@
             </div>
     </footer>
     <script src="object.js"></script>
+    <script src="config.js"></script>
     <script src="temp.js"></script>
     <script src="customer.js"></script>
     <script src="worker.js"></script>

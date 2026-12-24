@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="he" dir="rtl">
 
 <head>
   <meta charset="UTF-8">
@@ -32,9 +32,9 @@
         <br>
         <a href="subproduct.html"><button class="b">להסרת מוצר</button></a>
         <br>
-        <a href="UpdateBallon.html"><button class="b">לעדכון בלון</button></a>
+        <a href="UpdateBalloon.html"><button class="b">לעדכון בלון</button></a>
         <br>
-        <a href="UpdateBallonDesigner.html"><button class="b">לעדכון עיצוב בלונים</button></a>
+        <a href="UpdateBalloonDesigner.html"><button class="b">לעדכון עיצוב בלונים</button></a>
         <br>
         <a href="open2.html"><button class="b">להוספת עובד חדש </button></a>
         <br>
@@ -77,7 +77,7 @@
               <label for="UnitsInStock"><b>UnitsInStock</b></label>
               <input id="UnitsInStock" type="text" placeholder="Enter UnitsInStock" name="UnitsInStock" required>
 
-              <button type="submit" class="bu" onclick="newBallon()">add </button>
+              <button type="submit" class="bu" onclick="newBalloon()">add </button>
             </div>
             <div id="ress"></div>
 
@@ -108,7 +108,7 @@
               <label for="idd"><b>id</b></label>
               <input id="idd" type="text" placeholder="Enter id" name="UnitsInStock" required>
 
-              <button type="submit" class="bu" onclick="GetDelateWorker()">remove </button>
+              <button type="submit" class="bu" onclick="GetDeleteWorker()">remove </button>
 
             </div>
             <div id="ress"></div>
@@ -136,7 +136,7 @@
               <label for="idcc"><b>id</b></label>
               <input id="idcc" type="text" placeholder="Enter id" name="UnitsInStock" required>
 
-              <button type="submit" class="bu" onclick="GetDelateCustomer1()">remove </button>
+              <button type="submit" class="bu" onclick="GetDeleteCustomer1()">remove </button>
 
             </div>
             <div id="ress"></div>
@@ -149,7 +149,7 @@
       <br>
       <input class="b" type="button" value="לקוחות" onclick="GetAllCustomer()">
       <input class="b" type="button" value="עובדים" onclick="GetAllWorker()">
-      <input class="b" type="button" value="בלונים" onclick="GettableBallon()">
+      <input class="b" type="button" value="בלונים" onclick="GettableBalloon()">
     </div>
     <div id="odiv11"></div>
     <div id="odiv12"></div>
@@ -166,6 +166,7 @@
   </footer>
 
   <script src="object.js"></script>
+  <script src="config.js"></script>
   <script src="temp.js"></script>
   <script src="customer.js"></script>
   <script src="worker.js"></script>

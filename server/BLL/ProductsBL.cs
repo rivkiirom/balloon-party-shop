@@ -30,68 +30,68 @@ namespace BLL
             return ProductDalDB.ordersDetailsDB(odDAL);
         }
         //הוספת מוצר עיצוב בלונים
-        public static int addBallonDsesigner(DTO.Ballon_designer bd)
+        public static int addBalloonDsesigner(DTO.Balloon_designer bd)
         {
-            DAL.BallonDesigner bdDAL = DTO.Ballon_designer.ConvertBallonDesignerToDAL(bd);
-            return ProductDalDB.AddBallonDesignerDB(bdDAL);
+            DAL.BalloonDesigner bdDAL = DTO.Balloon_designer.ConvertBalloonDesignerToDAL(bd);
+            return ProductDalDB.AddBalloonDesignerDB(bdDAL);
         }
         //הוספת מוצר עיצוב בלון חדש הוספת פרטי הבלונים שהשתמשנו   
-        public static void AddNewBallonDesigner(int ballonDesignerid, string ballonId, string amount)
+        public static void AddNewBalloonDesigner(int balloonDesignerid, string balloonId, string amount)
         {
-            string[] allBallonsId = ballonId.Split(',');
+            string[] allBalloonsId = balloonId.Split(',');
             string[] allAmount = amount.Split(',');
             int am;
             int id;
-            DAL.BallonDesignerDetail bnDAL;
+            DAL.BalloonDesignerDetail bnDAL;
             for (int i = 0; i < allAmount.Length-1; i++)
             {
                 am = int.Parse(allAmount[i]);
-                id = int.Parse(allBallonsId[i]);
-                bnDAL = DTO.BallonDesignerDetail.ConvertBallonDesignerToDAL(new DTO.BallonDesignerDetail(id, am, ballonDesignerid));
-                ProductDalDB.NewBallonDesignerDetailsDB(bnDAL);
+                id = int.Parse(allBalloonsId[i]);
+                bnDAL = DTO.BalloonDesignerDetail.ConvertBalloonDesignerToDAL(new DTO.BalloonDesignerDetail(id, am, balloonDesignerid));
+                ProductDalDB.NewBalloonDesignerDetailsDB(bnDAL);
             }
         }
         //קבלת כל עיצובי הבלונים
-        public static List<DTO.Ballon_designer> GetAllBallon_designer()
+        public static List<DTO.Balloon_designer> GetAllBalloon_designer()
         {
-            List<DAL.BallonDesigner> allBallon_designersDal = DAL.ProductDalDB.GetAllBallon_designerDB();
-            List<DTO.Ballon_designer> allBallon_designers = new List<DTO.Ballon_designer>();
-            for (int i = 0; i < allBallon_designersDal.Count; i++)
+            List<DAL.BalloonDesigner> allBalloon_designersDal = DAL.ProductDalDB.GetAllBalloon_designerDB();
+            List<DTO.Balloon_designer> allBalloon_designers = new List<DTO.Balloon_designer>();
+            for (int i = 0; i < allBalloon_designersDal.Count; i++)
             {
-                DAL.Product p = DAL.ProductDalDB.SelectProductbd(allBallon_designersDal[i]);
-                allBallon_designers.Add(DTO.Ballon_designer.ConvertballonDesignerToDTO(allBallon_designersDal[i], p));
+                DAL.Product p = DAL.ProductDalDB.SelectProductbd(allBalloon_designersDal[i]);
+                allBalloon_designers.Add(DTO.Balloon_designer.ConvertballoonDesignerToDTO(allBalloon_designersDal[i], p));
             }
-            return allBallon_designers;
+            return allBalloon_designers;
         } 
         //קבלת כל הבלונים
-        public static List<DTO.Ballon> GetAllBallon()
+        public static List<DTO.Balloon> GetAllBalloon()
         {
-                List<DAL.Ballon> allBallonsDal = DAL.ProductDalDB.GetAllBallonDB();
-                List<DTO.Ballon> allBallons = new List<DTO.Ballon>();
-                for (int i = 0; i < allBallonsDal.Count; i++)
+                List<DAL.Balloon> allBalloonsDal = DAL.ProductDalDB.GetAllBalloonDB();
+                List<DTO.Balloon> allBalloons = new List<DTO.Balloon>();
+                for (int i = 0; i < allBalloonsDal.Count; i++)
                 {
-                    DAL.Product p = DAL.ProductDalDB.SelectProductb(allBallonsDal[i]);
+                    DAL.Product p = DAL.ProductDalDB.SelectProductb(allBalloonsDal[i]);
                  if(p!=null)
-                    allBallons.Add(DTO.Ballon.ConvertballonToDTO(allBallonsDal[i], p));
+                    allBalloons.Add(DTO.Balloon.ConvertballoonToDTO(allBalloonsDal[i], p));
                 }
-                return allBallons;
+                return allBalloons;
         }
         //קבלת כל הבלונים בשביל עיצוב בלונים
-        public static List<DTO.Ballon> GetAllBallond(int id)
+        public static List<DTO.Balloon> GetAllBalloond(int id)
         {
-            List<DAL.Ballon> allBallonsDal = DAL.ProductDalDB.GetAllBallonDB();
-            List<DTO.Ballon> allBallons = new List<DTO.Ballon>();
-            for (int i = 0; i < allBallonsDal.Count; i++)
+            List<DAL.Balloon> allBalloonsDal = DAL.ProductDalDB.GetAllBalloonDB();
+            List<DTO.Balloon> allBalloons = new List<DTO.Balloon>();
+            for (int i = 0; i < allBalloonsDal.Count; i++)
             {
-                DAL.BallonDesignerDetail bd = DAL.ProductDalDB.Selectbdd(allBallonsDal[i].ID,id);
+                DAL.BalloonDesignerDetail bd = DAL.ProductDalDB.Selectbdd(allBalloonsDal[i].ID,id);
                 if (bd != null)
                 {
-                    DAL.Product p = DAL.ProductDalDB.SelectProductb(allBallonsDal[i]);
+                    DAL.Product p = DAL.ProductDalDB.SelectProductb(allBalloonsDal[i]);
                     if (p != null)
-                        allBallons.Add(DTO.Ballon.ConvertballoninToDTO(allBallonsDal[i], p, bd));
+                        allBalloons.Add(DTO.Balloon.ConvertballooninToDTO(allBalloonsDal[i], p, bd));
                 }
             }
-            return allBallons;
+            return allBalloons;
         }
         //קבלת כל הזמנות
         public static List<DTO.Order> GetAllOrder()
@@ -105,15 +105,15 @@ namespace BLL
             return allOrders;
         }
         //הוספת מוצר בלון חדש אפשרות רק למנהל
-        public static void AddNewBallon(DTO.Ballon ballon)
+        public static void AddNewBalloon(DTO.Balloon balloon)
         {
-            DAL.Ballon bDAL = DTO.Ballon.ConvertBallonNewToDAL(ballon);
-             ProductDalDB.NewBallonDB(bDAL);
+            DAL.Balloon bDAL = DTO.Balloon.ConvertBalloonNewToDAL(balloon);
+             ProductDalDB.NewBalloonDB(bDAL);
         }
         //הסרת מוצר אפשרות רק למנהל
-        public static int SubNewBallon(int pas)
+        public static int SubNewBalloon(int pas)
         {
-           return ProductDalDB.SubNewBallonDB(pas);
+           return ProductDalDB.SubNewBalloonDB(pas);
         }
         //קבלת כל המוצרים
         public static List<DTO.Product> GetAllProduct()
@@ -127,44 +127,44 @@ namespace BLL
             return allProduct;
         }
         //קבלת פרטי הבלון לפי ID
-        public static DTO.Ballon BallonID(string id)
+        public static DTO.Balloon BalloonID(string id)
         { 
-            DAL.Ballon ballonDAL = ProductDalDB.searchBaloonDB(int.Parse(id));
-            DAL.Product p = DAL.ProductDalDB.SelectProductb(ballonDAL);
-            return DTO.Ballon.ConvertballonToDTO(ballonDAL,p);
+            DAL.Balloon balloonDAL = ProductDalDB.searchBaloonDB(int.Parse(id));
+            DAL.Product p = DAL.ProductDalDB.SelectProductb(balloonDAL);
+            return DTO.Balloon.ConvertballoonToDTO(balloonDAL,p);
         }
         //עדכון מוצר בלון
-        public static void UpdateBallon(DTO.Ballon ballon)
+        public static void UpdateBalloon(DTO.Balloon balloon)
         {
-            DAL.Ballon ballonDAL = DTO.Ballon.ConvertBallonNewToDAL(ballon);
-            ProductDalDB.UpdateBallonDB(ballonDAL);
+            DAL.Balloon balloonDAL = DTO.Balloon.ConvertBalloonNewToDAL(balloon);
+            ProductDalDB.UpdateBalloonDB(balloonDAL);
         }
         //קבלת פרטי עיצוב הבלון לפי ID 
-        public static DTO.Ballon_designer BallonDesignerID(string id)
+        public static DTO.Balloon_designer BalloonDesignerID(string id)
         {
-            DAL.BallonDesigner bDAL = ProductDalDB.searchBaloondesignerDB(int.Parse(id));
-            DTO.Ballon_designer n=DTO.Ballon_designer.ConvertballonDesignerToDTO(bDAL);
+            DAL.BalloonDesigner bDAL = ProductDalDB.searchBaloondesignerDB(int.Parse(id));
+            DTO.Balloon_designer n=DTO.Balloon_designer.ConvertballoonDesignerToDTO(bDAL);
             return n;
         }
         //עדכון מוצר עיצוב בלונים
-        public static void UpdateBallonDesigner(DTO.Ballon_designer ballon_Designer, string ballonId, string amount)
+        public static void UpdateBalloonDesigner(DTO.Balloon_designer balloon_Designer, string balloonId, string amount)
         {
-            if (ballonId != "0") {           
-            string[] allBallonsId = ballonId.Split(',');
+            if (balloonId != "0") {           
+            string[] allBalloonsId = balloonId.Split(',');
             string[] allAmount = amount.Split(',');
             int am;
             int id;
-            DAL.BallonDesignerDetail bnDAL;
+            DAL.BalloonDesignerDetail bnDAL;
             for (int i = 0; i < allAmount.Length - 1; i++)
             {
                 am = int.Parse(allAmount[i]);
-                id = int.Parse(allBallonsId[i]);
-                bnDAL = DTO.BallonDesignerDetail.ConvertBallonDesignerToDAL(new DTO.BallonDesignerDetail(id, am, ballon_Designer.Id));
-                ProductDalDB.UpdateBallonDesignerDetailsDB(bnDAL);
+                id = int.Parse(allBalloonsId[i]);
+                bnDAL = DTO.BalloonDesignerDetail.ConvertBalloonDesignerToDAL(new DTO.BalloonDesignerDetail(id, am, balloon_Designer.Id));
+                ProductDalDB.UpdateBalloonDesignerDetailsDB(bnDAL);
             } 
             }          
-            DAL.BallonDesigner bdDAL = DTO.Ballon_designer.ConvertBallonDesignerToDAL(ballon_Designer);
-            ProductDalDB.UpdateBallonDesignerDB(bdDAL);
+            DAL.BalloonDesigner bdDAL = DTO.Balloon_designer.ConvertBalloonDesignerToDAL(balloon_Designer);
+            ProductDalDB.UpdateBalloonDesignerDB(bdDAL);
         }
     }
 }

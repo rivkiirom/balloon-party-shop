@@ -50,10 +50,10 @@ namespace BLL
                 {
                     string Color = UsersDalDB.productIDDB(t[j].ProductID);
                     string ProductName = UsersDalDB.ProductNameDB(t[j].ProductID);
-                    string ballonDesigner = UsersDalDB.BallonDesignerDDB(t[j].ProductID);
-                    string ballonDesignerProductName = UsersDalDB.ProductNameBallonDesignerDDB(t[j].ProductID);
-                    if (ballonDesigner != "") { 
-                         sal = new Sal(t[j].ProductID, ballonDesignerProductName, t[j].Amount,y[i].Address,y[i].City, ballonDesigner, y[i].Datetime);
+                    string balloonDesigner = UsersDalDB.BalloonDesignerDDB(t[j].ProductID);
+                    string balloonDesignerProductName = UsersDalDB.ProductNameBalloonDesignerDDB(t[j].ProductID);
+                    if (balloonDesigner != "") { 
+                         sal = new Sal(t[j].ProductID, balloonDesignerProductName, t[j].Amount,y[i].Address,y[i].City, balloonDesigner, y[i].Datetime);
                     }
                     if (Color != "")
                     {
@@ -176,14 +176,14 @@ namespace BLL
             return 0;
         }
         //הסרת עובד
-        public static int DelateWorker(string id)
+        public static int DeleteWorker(string id)
         {
-           return UsersDalDB.DelateWorkerDB(id);
+           return UsersDalDB.DeleteWorkerDB(id);
         }
         //הסרת לקוח
-        public static int DelateCustomer(string id)
+        public static int DeleteCustomer(string id)
         {
-           return UsersDalDB.DelateCustomerDB(id);
+           return UsersDalDB.DeleteCustomerDB(id);
         }
     }
 

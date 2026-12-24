@@ -14,7 +14,7 @@ function sendRequest() {
     let req = new XMLHttpRequest();
     //פתיחת קריאה חדשה - סוג וכתובת
     //הסיסמה נשלחת בגוף הבקשה (POST) ולא בכתובת
-    req.open('post', 'https://localhost:44321/api/worker/Login', true);
+    req.open('post', API_URL + '/worker/Login', true);
     req.setRequestHeader('Content-Type', 'application/json');
     //שליחת הבקשה
     req.send(JSON.stringify({ Password: password, FirstName: name, LastName: lastname }));

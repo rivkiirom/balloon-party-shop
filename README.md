@@ -52,7 +52,7 @@ client/
 
 1. **מסד נתונים:** ליצור ב-SQL Server LocalDB מסד בשם `BalloonDesignShopDB` ולהריץ עליו את `client/try.sql`.
 2. **שרת:** לפתוח את `server/Server.sln` ב-Visual Studio ולהריץ את פרויקט ה-API (F5). בהרצה הראשונה Visual Studio מוריד לבד את חבילות ה-NuGet. השרת עולה בכתובת `https://localhost:44321`.
-3. **אתר:** לפתוח את `client/index.html` בדפדפן (או עם Live Server ב-VS Code).
+3. **אתר:** לפתוח את `client/index.html` בדפדפן (או עם Live Server ב-VS Code). כתובת השרת מוגדרת במקום אחד: `client/config.js`.
 
 ## אבטחת סיסמאות
 

@@ -41,9 +41,9 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Ballon.cs" />
-    <Compile Include="BallonDesignerDetail.cs" />
-    <Compile Include="Ballon_designer.cs" />
+    <Compile Include="Balloon.cs" />
+    <Compile Include="BalloonDesignerDetail.cs" />
+    <Compile Include="Balloon_designer.cs" />
     <Compile Include="Customer.cs" />
     <Compile Include="Order.cs" />
     <Compile Include="Person.cs" />

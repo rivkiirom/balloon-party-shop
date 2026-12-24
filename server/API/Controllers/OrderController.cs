@@ -24,43 +24,43 @@ namespace API.Controllers
         }
         //קבלת רשימת כל עיצובי הבלונים 
         [Route("GetAllBalloon_designer")]
-        public List<Ballon_designer> GetAllBalloon_designer()
+        public List<Balloon_designer> GetAllBalloon_designer()
         {
             //העברה לגורם המטפל
-            List<Ballon_designer> balloon_designer = ProductsBL.GetAllBallon_designer();
+            List<Balloon_designer> balloon_designer = ProductsBL.GetAllBalloon_designer();
             //החזרת התשובה למשתשמש
             return balloon_designer;
         }
         //קבלת רשימת כל הבלונים 
         [Route("GetAllBalloon")]
-        public List<Ballon> GetAllBalloon()
+        public List<Balloon> GetAllBalloon()
         {
             //העברה לגורם המטפל
-            List<Ballon> balloon = ProductsBL.GetAllBallon();
+            List<Balloon> balloon = ProductsBL.GetAllBalloon();
             //החזרת התשובה למשתשמש
             return balloon;
         }
         //קבלת רשימת כל הבלונים בשביל העיצוב 
         [Route("GetAllBalloond/{id}")]
-        public List<Ballon> GetAllBalloond(int id)
+        public List<Balloon> GetAllBalloond(int id)
         {
             //העברה לגורם המטפל
-            List<Ballon> balloon = ProductsBL.GetAllBallond(id);
+            List<Balloon> balloon = ProductsBL.GetAllBalloond(id);
             //החזרת התשובה למשתשמש
             return balloon;
         }
         //הוספת מוצר בלון חדש
-        [Route("GetAddNewBallon/{price}/{size}/{productName}/{Color}/{UnitsInStock}")]
-        public void GetAddNewBallon(double price, double size, string productName, string Color, int UnitsInStock)
+        [Route("GetAddNewBalloon/{price}/{size}/{productName}/{Color}/{UnitsInStock}")]
+        public void GetAddNewBalloon(double price, double size, string productName, string Color, int UnitsInStock)
         {
-            ProductsBL.AddNewBallon(new Ballon(price, size, productName, Color, UnitsInStock));
+            ProductsBL.AddNewBalloon(new Balloon(price, size, productName, Color, UnitsInStock));
         }
         //הוספת מוצר עיצוב בלון חדש
-        [Route("GetAddNewBallonDesigner/{ballonID}/{amount}/{size}/{price}/{productName}/{Description}/{EventType}")]
-        public void GetAddNewBallonDesigner(string ballonID, string amount, double size, double price, string productName, string Description, string EventType)
+        [Route("GetAddNewBalloonDesigner/{balloonID}/{amount}/{size}/{price}/{productName}/{Description}/{EventType}")]
+        public void GetAddNewBalloonDesigner(string balloonID, string amount, double size, double price, string productName, string Description, string EventType)
         {
-            int ballonDesignerId = ProductsBL.addBallonDsesigner(new Ballon_designer(price, size, productName, Description, EventType));
-             ProductsBL.AddNewBallonDesigner(ballonDesignerId, ballonID, amount);
+            int balloonDesignerId = ProductsBL.addBalloonDsesigner(new Balloon_designer(price, size, productName, Description, EventType));
+             ProductsBL.AddNewBalloonDesigner(balloonDesignerId, balloonID, amount);
         }
         //בדיקה האם ההזמנה נשלחה
         [Route("GetIsSent/{productID}")]
@@ -94,40 +94,40 @@ namespace API.Controllers
             return ProductsBL.AddOrder(oredrId, productID, amount);
         }
         //הסרת מוצר
-        [Route("GettableBallon")]
-        public List<Ballon> GettableBallon()
+        [Route("GettableBalloon")]
+        public List<Balloon> GettableBalloon()
         {
-            return ProductsBL.GetAllBallon();
+            return ProductsBL.GetAllBalloon();
         }
         //הסרת מוצר
-        [Route("GetRemoveBallon/{id}")]
-        public int GetRemoveBallon(int id)
+        [Route("GetRemoveBalloon/{id}")]
+        public int GetRemoveBalloon(int id)
         {
-           return ProductsBL.SubNewBallon(id);
+           return ProductsBL.SubNewBalloon(id);
         }
         //עדכון מוצר בלון
-        [Route("GetUpdateBallon/{id}/{price}/{size}/{productName}/{Color}/{UnitsInStock}")]
-        public void GetUpdateBallon(int id,double price,double size,string productName,string Color,int UnitsInStock)
+        [Route("GetUpdateBalloon/{id}/{price}/{size}/{productName}/{Color}/{UnitsInStock}")]
+        public void GetUpdateBalloon(int id,double price,double size,string productName,string Color,int UnitsInStock)
         {
-             ProductsBL.UpdateBallon(new Ballon( id,  price,  size,    Color,  UnitsInStock, productName));
+             ProductsBL.UpdateBalloon(new Balloon( id,  price,  size,    Color,  UnitsInStock, productName));
         }
         // id קבלת פרטי הבלון לפי
-        [Route("GetBallon/{id}")]
-        public DTO.Ballon GetBallon(string id)
+        [Route("GetBalloon/{id}")]
+        public DTO.Balloon GetBalloon(string id)
         {
-            return ProductsBL.BallonID(id);
+            return ProductsBL.BalloonID(id);
         }
         //עדכון מוצר עיצוב בלונים
-        [Route("GetUpdateBallonDesigner/{ballonID}/{amount}/{id}/{price}/{size}/{productName}/{EventType}/{Description}")]
-        public void GetUpdateBallonDesigner(string ballonID, string amount, int id, double price, double size, string productName, string EventType, string Description)
+        [Route("GetUpdateBalloonDesigner/{balloonID}/{amount}/{id}/{price}/{size}/{productName}/{EventType}/{Description}")]
+        public void GetUpdateBalloonDesigner(string balloonID, string amount, int id, double price, double size, string productName, string EventType, string Description)
         {
-            ProductsBL.UpdateBallonDesigner(new Ballon_designer(size, price, productName, id , Description, EventType), ballonID,  amount);
+            ProductsBL.UpdateBalloonDesigner(new Balloon_designer(size, price, productName, id , Description, EventType), balloonID,  amount);
         }      
         // id קבלת פרטי העיצוב בלונים לפי
-        [Route("GetBallonDesigner/{id}")]
-        public DTO.Ballon_designer GetBallonDesigner(string id)
+        [Route("GetBalloonDesigner/{id}")]
+        public DTO.Balloon_designer GetBalloonDesigner(string id)
         {
-           DTO.Ballon_designer u= ProductsBL.BallonDesignerID(id);
+           DTO.Balloon_designer u= ProductsBL.BalloonDesignerID(id);
             return u;
         }
     } 

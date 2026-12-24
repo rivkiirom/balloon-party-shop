@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="he" dir="rtl">
 
 <head>
   <meta charset="UTF-8">
@@ -20,7 +20,7 @@
   </style>
 </head>
 
-<body onload="GetAllBalloon_designer()">
+<body onload="GetBalloon()">
 
   <header>
     <img src="logo.png" alt="לוגו BALLOON – עיצוב בלונים" width="170" height="170" style="margin-left: 5px;">
@@ -29,72 +29,67 @@
   <main>
     <a href="manager.html"> <input class="b" type="button" value="לחזרה   "></a>
     <div class="bv">
-
       <form onsubmit="return flag()">
-
         <p>
-          <label for="ik">
-            <h1>id עיצוב בלון:</h1>
+          <br>
+          <label for="ii">
+            <h1>id מוצר:</h1>
           </label>
-          <input id="ik" type="text" name="ik" placeholder="00000">
+          <input id="ii" type="text" name="ii" placeholder="00000">
         </p>
-        <input type="submit" value="שלח" onclick="GetBallonDesigner()">
+        <input type="submit" value="שלח" onclick="Get_Balloon()">
         <input type="reset" value="ביטול">
       </form>
     </div>
     <div id="odiv"></div>
-    <div id="odiv5"></div>
     <div id="c">
       <div id="conntactt">
-
         <div class="p">
           <form onsubmit="return flag()">
-
             <p>
-              <label for="siz">גודל :</label>
-              <input id="siz" type="number" name="siz" placeholder="00000">
+              <label for="pr">מחיר :</label>
+              <input id="pr" type="number" name="pr" placeholder="00000">
             </p>
             <p>
-              <label for="pri">מחיר :</label>
-              <input id="pri" type="number" name="pri" placeholder="00000">
+              <label for="si">גודל :</label>
+              <input id="si" type="number" name="si" placeholder="00000">
             </p>
             <p>
-              <label for="prName">שם מוצר :</label>
-              <input id="prName" type="text" pattern="[A-Za-z\u0590-\u05FF]+" name="prName" placeholder="00000">
+              <label for="pName">שם מוצר :</label>
+              <input id="pName" type="text" pattern="[A-Za-z\u0590-\u05FF]+" name="pName" placeholder="00000">
             </p>
             <p>
-              <label for="ev">סוג אירוע :</label>
-              <input id="ev" type="text" pattern="[A-Za-z\u0590-\u05FF]+" name="ev" placeholder="00000">
+              <label for="Co">צבע :</label>
+              <input id="Co" type="text" name="Co" placeholder="00000">
             </p>
             <p>
-              <label for="de">תאור :</label>
-              <input id="de" type="text" pattern="[A-Za-z\u0590-\u05FF]+" name="de" placeholder="00000">
+              <label for="Uk">כמות :</label>
+              <input id="Uk" type="number" name="Uk" required placeholder="00000">
             </p>
-
-            <input type="submit" value="שלח" onclick="UpdateBallonDesigner()">
+            <input type="submit" value="שלח" onclick="UpdateBalloon()">
             <input type="reset" value="ביטול">
+
+            <div id="res"></div>
+            <div id="r"></div>
+
           </form>
         </div>
-        <div id="res"></div>
       </div>
-
     </div>
   </main>
 
   <footer class="footer1">
-
     <div>
       <h3>&copy; רבקי אירום</h3>
     </div>
-
   </footer>
 
   <script src="object.js"></script>
+  <script src="config.js"></script>
   <script src="temp.js"></script>
   <script src="customer.js"></script>
   <script src="worker.js"></script>
   <script src="product.js"></script>
-
 </body>
 
 </html>

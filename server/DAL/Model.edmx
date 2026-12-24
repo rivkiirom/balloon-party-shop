@@ -5,7 +5,7 @@
     <!-- SSDL content -->
     <edmx:StorageModels>
       <Schema Namespace="BalloonDesignShopDBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
-        <EntityType Name="Ballon">
+        <EntityType Name="Balloon">
           <Key>
             <PropertyRef Name="ID" />
           </Key>
@@ -14,7 +14,7 @@
           <Property Name="Color" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="UnitsInStock" Type="int" Nullable="false" />
         </EntityType>
-        <EntityType Name="BallonDesigner">
+        <EntityType Name="BalloonDesigner">
           <Key>
             <PropertyRef Name="ID" />
           </Key>
@@ -23,13 +23,13 @@
           <Property Name="Description" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="EventType" Type="varchar" MaxLength="50" Nullable="false" />
         </EntityType>
-        <EntityType Name="BallonDesignerDetails">
+        <EntityType Name="BalloonDesignerDetails">
           <Key>
             <PropertyRef Name="Id" />
           </Key>
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="BallonDdesignerID" Type="int" Nullable="false" />
-          <Property Name="BallonID" Type="int" Nullable="false" />
+          <Property Name="BalloonDdesignerID" Type="int" Nullable="false" />
+          <Property Name="BalloonID" Type="int" Nullable="false" />
           <Property Name="Amount" Type="int" Nullable="false" />
         </EntityType>
         <EntityType Name="Customer">
@@ -104,51 +104,51 @@
           <Property Name="Salary" Type="float" Nullable="false" />
           <Property Name="SalaryOfHour" Type="float" Nullable="false" />
         </EntityType>
-        <Association Name="FK_Ballon_ToProducts">
+        <Association Name="FK_Balloon_ToProducts">
           <End Role="Product" Type="Self.Product" Multiplicity="1" />
-          <End Role="Ballon" Type="Self.Ballon" Multiplicity="*" />
+          <End Role="Balloon" Type="Self.Balloon" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Product">
               <PropertyRef Name="ID" />
             </Principal>
-            <Dependent Role="Ballon">
+            <Dependent Role="Balloon">
               <PropertyRef Name="ProductID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_BallonDesigner_ToProduct">
+        <Association Name="FK_BalloonDesigner_ToProduct">
           <End Role="Product" Type="Self.Product" Multiplicity="1" />
-          <End Role="BallonDesigner" Type="Self.BallonDesigner" Multiplicity="*" />
+          <End Role="BalloonDesigner" Type="Self.BalloonDesigner" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Product">
               <PropertyRef Name="ID" />
             </Principal>
-            <Dependent Role="BallonDesigner">
+            <Dependent Role="BalloonDesigner">
               <PropertyRef Name="ProductID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_BallonDesignerDetails_ToBallon">
-          <End Role="Ballon" Type="Self.Ballon" Multiplicity="1" />
-          <End Role="BallonDesignerDetails" Type="Self.BallonDesignerDetails" Multiplicity="*" />
+        <Association Name="FK_BalloonDesignerDetails_ToBalloon">
+          <End Role="Balloon" Type="Self.Balloon" Multiplicity="1" />
+          <End Role="BalloonDesignerDetails" Type="Self.BalloonDesignerDetails" Multiplicity="*" />
           <ReferentialConstraint>
-            <Principal Role="Ballon">
+            <Principal Role="Balloon">
               <PropertyRef Name="ID" />
             </Principal>
-            <Dependent Role="BallonDesignerDetails">
-              <PropertyRef Name="BallonID" />
+            <Dependent Role="BalloonDesignerDetails">
+              <PropertyRef Name="BalloonID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_BallonDesignerDetails_ToBallonDdesigner">
-          <End Role="BallonDesigner" Type="Self.BallonDesigner" Multiplicity="1" />
-          <End Role="BallonDesignerDetails" Type="Self.BallonDesignerDetails" Multiplicity="*" />
+        <Association Name="FK_BalloonDesignerDetails_ToBalloonDdesigner">
+          <End Role="BalloonDesigner" Type="Self.BalloonDesigner" Multiplicity="1" />
+          <End Role="BalloonDesignerDetails" Type="Self.BalloonDesignerDetails" Multiplicity="*" />
           <ReferentialConstraint>
-            <Principal Role="BallonDesigner">
+            <Principal Role="BalloonDesigner">
               <PropertyRef Name="ID" />
             </Principal>
-            <Dependent Role="BallonDesignerDetails">
-              <PropertyRef Name="BallonDdesignerID" />
+            <Dependent Role="BalloonDesignerDetails">
+              <PropertyRef Name="BalloonDdesignerID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -225,9 +225,9 @@
           </ReferentialConstraint>
         </Association>
         <EntityContainer Name="BalloonDesignShopDBModelStoreContainer">
-          <EntitySet Name="Ballon" EntityType="Self.Ballon" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="BallonDesigner" EntityType="Self.BallonDesigner" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="BallonDesignerDetails" EntityType="Self.BallonDesignerDetails" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Balloon" EntityType="Self.Balloon" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="BalloonDesigner" EntityType="Self.BalloonDesigner" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="BalloonDesignerDetails" EntityType="Self.BalloonDesignerDetails" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Customer" EntityType="Self.Customer" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Orders" EntityType="Self.Orders" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="OrdersDetails" EntityType="Self.OrdersDetails" Schema="dbo" store:Type="Tables" />
@@ -235,21 +235,21 @@
           <EntitySet Name="Product" EntityType="Self.Product" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ProductsTypes" EntityType="Self.ProductsTypes" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Worker" EntityType="Self.Worker" Schema="dbo" store:Type="Tables" />
-          <AssociationSet Name="FK_Ballon_ToProducts" Association="Self.FK_Ballon_ToProducts">
+          <AssociationSet Name="FK_Balloon_ToProducts" Association="Self.FK_Balloon_ToProducts">
             <End Role="Product" EntitySet="Product" />
-            <End Role="Ballon" EntitySet="Ballon" />
+            <End Role="Balloon" EntitySet="Balloon" />
           </AssociationSet>
-          <AssociationSet Name="FK_BallonDesigner_ToProduct" Association="Self.FK_BallonDesigner_ToProduct">
+          <AssociationSet Name="FK_BalloonDesigner_ToProduct" Association="Self.FK_BalloonDesigner_ToProduct">
             <End Role="Product" EntitySet="Product" />
-            <End Role="BallonDesigner" EntitySet="BallonDesigner" />
+            <End Role="BalloonDesigner" EntitySet="BalloonDesigner" />
           </AssociationSet>
-          <AssociationSet Name="FK_BallonDesignerDetails_ToBallon" Association="Self.FK_BallonDesignerDetails_ToBallon">
-            <End Role="Ballon" EntitySet="Ballon" />
-            <End Role="BallonDesignerDetails" EntitySet="BallonDesignerDetails" />
+          <AssociationSet Name="FK_BalloonDesignerDetails_ToBalloon" Association="Self.FK_BalloonDesignerDetails_ToBalloon">
+            <End Role="Balloon" EntitySet="Balloon" />
+            <End Role="BalloonDesignerDetails" EntitySet="BalloonDesignerDetails" />
           </AssociationSet>
-          <AssociationSet Name="FK_BallonDesignerDetails_ToBallonDdesigner" Association="Self.FK_BallonDesignerDetails_ToBallonDdesigner">
-            <End Role="BallonDesigner" EntitySet="BallonDesigner" />
-            <End Role="BallonDesignerDetails" EntitySet="BallonDesignerDetails" />
+          <AssociationSet Name="FK_BalloonDesignerDetails_ToBalloonDdesigner" Association="Self.FK_BalloonDesignerDetails_ToBalloonDdesigner">
+            <End Role="BalloonDesigner" EntitySet="BalloonDesigner" />
+            <End Role="BalloonDesignerDetails" EntitySet="BalloonDesignerDetails" />
           </AssociationSet>
           <AssociationSet Name="FK_Customer_ToPerson" Association="Self.FK_Customer_ToPerson">
             <End Role="Person" EntitySet="Person" />
@@ -281,7 +281,7 @@
     <!-- CSDL content -->
     <edmx:ConceptualModels>
       <Schema Namespace="BalloonDesignShopDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
-        <EntityType Name="Ballon">
+        <EntityType Name="Balloon">
           <Key>
             <PropertyRef Name="ID" />
           </Key>
@@ -289,10 +289,10 @@
           <Property Name="ProductID" Type="Int32" Nullable="false" />
           <Property Name="Color" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="UnitsInStock" Type="Int32" Nullable="false" />
-          <NavigationProperty Name="Product" Relationship="Self.FK_Ballon_ToProducts" FromRole="Ballon" ToRole="Product" />
-          <NavigationProperty Name="BallonDesignerDetails" Relationship="Self.FK_BallonDesignerDetails_ToBallon" FromRole="Ballon" ToRole="BallonDesignerDetails" />
+          <NavigationProperty Name="Product" Relationship="Self.FK_Balloon_ToProducts" FromRole="Balloon" ToRole="Product" />
+          <NavigationProperty Name="BalloonDesignerDetails" Relationship="Self.FK_BalloonDesignerDetails_ToBalloon" FromRole="Balloon" ToRole="BalloonDesignerDetails" />
         </EntityType>
-        <EntityType Name="BallonDesigner">
+        <EntityType Name="BalloonDesigner">
           <Key>
             <PropertyRef Name="ID" />
           </Key>
@@ -300,19 +300,19 @@
           <Property Name="ProductID" Type="Int32" Nullable="false" />
           <Property Name="Description" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="EventType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
-          <NavigationProperty Name="Product" Relationship="Self.FK_BallonDesigner_ToProduct" FromRole="BallonDesigner" ToRole="Product" />
-          <NavigationProperty Name="BallonDesignerDetails" Relationship="Self.FK_BallonDesignerDetails_ToBallonDdesigner" FromRole="BallonDesigner" ToRole="BallonDesignerDetails" />
+          <NavigationProperty Name="Product" Relationship="Self.FK_BalloonDesigner_ToProduct" FromRole="BalloonDesigner" ToRole="Product" />
+          <NavigationProperty Name="BalloonDesignerDetails" Relationship="Self.FK_BalloonDesignerDetails_ToBalloonDdesigner" FromRole="BalloonDesigner" ToRole="BalloonDesignerDetails" />
         </EntityType>
-        <EntityType Name="BallonDesignerDetail">
+        <EntityType Name="BalloonDesignerDetail">
           <Key>
             <PropertyRef Name="Id" />
           </Key>
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="BallonDdesignerID" Type="Int32" Nullable="false" />
-          <Property Name="BallonID" Type="Int32" Nullable="false" />
+          <Property Name="BalloonDdesignerID" Type="Int32" Nullable="false" />
+          <Property Name="BalloonID" Type="Int32" Nullable="false" />
           <Property Name="Amount" Type="Int32" Nullable="false" />
-          <NavigationProperty Name="Ballon" Relationship="Self.FK_BallonDesignerDetails_ToBallon" FromRole="BallonDesignerDetails" ToRole="Ballon" />
-          <NavigationProperty Name="BallonDesigner" Relationship="Self.FK_BallonDesignerDetails_ToBallonDdesigner" FromRole="BallonDesignerDetails" ToRole="BallonDesigner" />
+          <NavigationProperty Name="Balloon" Relationship="Self.FK_BalloonDesignerDetails_ToBalloon" FromRole="BalloonDesignerDetails" ToRole="Balloon" />
+          <NavigationProperty Name="BalloonDesigner" Relationship="Self.FK_BalloonDesignerDetails_ToBalloonDdesigner" FromRole="BalloonDesignerDetails" ToRole="BalloonDesigner" />
         </EntityType>
         <EntityType Name="Customer">
           <Key>
@@ -374,8 +374,8 @@
           <Property Name="Price" Type="Double" Nullable="false" />
           <Property Name="ProductTypeID" Type="Int32" Nullable="false" />
           <Property Name="ProductName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
-          <NavigationProperty Name="Ballons" Relationship="Self.FK_Ballon_ToProducts" FromRole="Product" ToRole="Ballon" />
-          <NavigationProperty Name="BallonDesigners" Relationship="Self.FK_BallonDesigner_ToProduct" FromRole="Product" ToRole="BallonDesigner" />
+          <NavigationProperty Name="Balloons" Relationship="Self.FK_Balloon_ToProducts" FromRole="Product" ToRole="Balloon" />
+          <NavigationProperty Name="BalloonDesigners" Relationship="Self.FK_BalloonDesigner_ToProduct" FromRole="Product" ToRole="BalloonDesigner" />
           <NavigationProperty Name="OrdersDetails" Relationship="Self.FK_OrdersDetails_ToProduct" FromRole="Product" ToRole="OrdersDetails" />
           <NavigationProperty Name="ProductsType" Relationship="Self.FK_ProductToProductsTypes" FromRole="Product" ToRole="ProductsTypes" />
         </EntityType>
@@ -400,51 +400,51 @@
           <Property Name="SalaryOfHour" Type="Double" Nullable="false" />
           <NavigationProperty Name="Person" Relationship="Self.FK_Worker_ToPerson" FromRole="Worker" ToRole="Person" />
         </EntityType>
-        <Association Name="FK_Ballon_ToProducts">
+        <Association Name="FK_Balloon_ToProducts">
           <End Role="Product" Type="Self.Product" Multiplicity="1" />
-          <End Role="Ballon" Type="Self.Ballon" Multiplicity="*" />
+          <End Role="Balloon" Type="Self.Balloon" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Product">
               <PropertyRef Name="ID" />
             </Principal>
-            <Dependent Role="Ballon">
+            <Dependent Role="Balloon">
               <PropertyRef Name="ProductID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_BallonDesignerDetails_ToBallon">
-          <End Role="Ballon" Type="Self.Ballon" Multiplicity="1" />
-          <End Role="BallonDesignerDetails" Type="Self.BallonDesignerDetail" Multiplicity="*" />
+        <Association Name="FK_BalloonDesignerDetails_ToBalloon">
+          <End Role="Balloon" Type="Self.Balloon" Multiplicity="1" />
+          <End Role="BalloonDesignerDetails" Type="Self.BalloonDesignerDetail" Multiplicity="*" />
           <ReferentialConstraint>
-            <Principal Role="Ballon">
+            <Principal Role="Balloon">
               <PropertyRef Name="ID" />
             </Principal>
-            <Dependent Role="BallonDesignerDetails">
-              <PropertyRef Name="BallonID" />
+            <Dependent Role="BalloonDesignerDetails">
+              <PropertyRef Name="BalloonID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_BallonDesigner_ToProduct">
+        <Association Name="FK_BalloonDesigner_ToProduct">
           <End Role="Product" Type="Self.Product" Multiplicity="1" />
-          <End Role="BallonDesigner" Type="Self.BallonDesigner" Multiplicity="*" />
+          <End Role="BalloonDesigner" Type="Self.BalloonDesigner" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Product">
               <PropertyRef Name="ID" />
             </Principal>
-            <Dependent Role="BallonDesigner">
+            <Dependent Role="BalloonDesigner">
               <PropertyRef Name="ProductID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_BallonDesignerDetails_ToBallonDdesigner">
-          <End Role="BallonDesigner" Type="Self.BallonDesigner" Multiplicity="1" />
-          <End Role="BallonDesignerDetails" Type="Self.BallonDesignerDetail" Multiplicity="*" />
+        <Association Name="FK_BalloonDesignerDetails_ToBalloonDdesigner">
+          <End Role="BalloonDesigner" Type="Self.BalloonDesigner" Multiplicity="1" />
+          <End Role="BalloonDesignerDetails" Type="Self.BalloonDesignerDetail" Multiplicity="*" />
           <ReferentialConstraint>
-            <Principal Role="BallonDesigner">
+            <Principal Role="BalloonDesigner">
               <PropertyRef Name="ID" />
             </Principal>
-            <Dependent Role="BallonDesignerDetails">
-              <PropertyRef Name="BallonDdesignerID" />
+            <Dependent Role="BalloonDesignerDetails">
+              <PropertyRef Name="BalloonDdesignerID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -521,9 +521,9 @@
           </ReferentialConstraint>
         </Association>
         <EntityContainer Name="BalloonDesignShopDBEntities" annotation:LazyLoadingEnabled="true">
-          <EntitySet Name="Ballons" EntityType="Self.Ballon" />
-          <EntitySet Name="BallonDesigners" EntityType="Self.BallonDesigner" />
-          <EntitySet Name="BallonDesignerDetails" EntityType="Self.BallonDesignerDetail" />
+          <EntitySet Name="Balloons" EntityType="Self.Balloon" />
+          <EntitySet Name="BalloonDesigners" EntityType="Self.BalloonDesigner" />
+          <EntitySet Name="BalloonDesignerDetails" EntityType="Self.BalloonDesignerDetail" />
           <EntitySet Name="Customers" EntityType="Self.Customer" />
           <EntitySet Name="Orders" EntityType="Self.Order" />
           <EntitySet Name="OrdersDetails" EntityType="Self.OrdersDetail" />
@@ -531,21 +531,21 @@
           <EntitySet Name="Products" EntityType="Self.Product" />
           <EntitySet Name="ProductsTypes" EntityType="Self.ProductsType" />
           <EntitySet Name="Workers" EntityType="Self.Worker" />
-          <AssociationSet Name="FK_Ballon_ToProducts" Association="Self.FK_Ballon_ToProducts">
+          <AssociationSet Name="FK_Balloon_ToProducts" Association="Self.FK_Balloon_ToProducts">
             <End Role="Product" EntitySet="Products" />
-            <End Role="Ballon" EntitySet="Ballons" />
+            <End Role="Balloon" EntitySet="Balloons" />
           </AssociationSet>
-          <AssociationSet Name="FK_BallonDesignerDetails_ToBallon" Association="Self.FK_BallonDesignerDetails_ToBallon">
-            <End Role="Ballon" EntitySet="Ballons" />
-            <End Role="BallonDesignerDetails" EntitySet="BallonDesignerDetails" />
+          <AssociationSet Name="FK_BalloonDesignerDetails_ToBalloon" Association="Self.FK_BalloonDesignerDetails_ToBalloon">
+            <End Role="Balloon" EntitySet="Balloons" />
+            <End Role="BalloonDesignerDetails" EntitySet="BalloonDesignerDetails" />
           </AssociationSet>
-          <AssociationSet Name="FK_BallonDesigner_ToProduct" Association="Self.FK_BallonDesigner_ToProduct">
+          <AssociationSet Name="FK_BalloonDesigner_ToProduct" Association="Self.FK_BalloonDesigner_ToProduct">
             <End Role="Product" EntitySet="Products" />
-            <End Role="BallonDesigner" EntitySet="BallonDesigners" />
+            <End Role="BalloonDesigner" EntitySet="BalloonDesigners" />
           </AssociationSet>
-          <AssociationSet Name="FK_BallonDesignerDetails_ToBallonDdesigner" Association="Self.FK_BallonDesignerDetails_ToBallonDdesigner">
-            <End Role="BallonDesigner" EntitySet="BallonDesigners" />
-            <End Role="BallonDesignerDetails" EntitySet="BallonDesignerDetails" />
+          <AssociationSet Name="FK_BalloonDesignerDetails_ToBalloonDdesigner" Association="Self.FK_BalloonDesignerDetails_ToBalloonDdesigner">
+            <End Role="BalloonDesigner" EntitySet="BalloonDesigners" />
+            <End Role="BalloonDesignerDetails" EntitySet="BalloonDesignerDetails" />
           </AssociationSet>
           <AssociationSet Name="FK_Customer_ToPerson" Association="Self.FK_Customer_ToPerson">
             <End Role="Person" EntitySet="People" />
@@ -578,9 +578,9 @@
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
         <EntityContainerMapping StorageEntityContainer="BalloonDesignShopDBModelStoreContainer" CdmEntityContainer="BalloonDesignShopDBEntities">
-          <EntitySetMapping Name="Ballons">
-            <EntityTypeMapping TypeName="BalloonDesignShopDBModel.Ballon">
-              <MappingFragment StoreEntitySet="Ballon">
+          <EntitySetMapping Name="Balloons">
+            <EntityTypeMapping TypeName="BalloonDesignShopDBModel.Balloon">
+              <MappingFragment StoreEntitySet="Balloon">
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="ProductID" ColumnName="ProductID" />
                 <ScalarProperty Name="Color" ColumnName="Color" />
@@ -588,9 +588,9 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="BallonDesigners">
-            <EntityTypeMapping TypeName="BalloonDesignShopDBModel.BallonDesigner">
-              <MappingFragment StoreEntitySet="BallonDesigner">
+          <EntitySetMapping Name="BalloonDesigners">
+            <EntityTypeMapping TypeName="BalloonDesignShopDBModel.BalloonDesigner">
+              <MappingFragment StoreEntitySet="BalloonDesigner">
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="ProductID" ColumnName="ProductID" />
                 <ScalarProperty Name="Description" ColumnName="Description" />
@@ -598,12 +598,12 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="BallonDesignerDetails">
-            <EntityTypeMapping TypeName="BalloonDesignShopDBModel.BallonDesignerDetail">
-              <MappingFragment StoreEntitySet="BallonDesignerDetails">
+          <EntitySetMapping Name="BalloonDesignerDetails">
+            <EntityTypeMapping TypeName="BalloonDesignShopDBModel.BalloonDesignerDetail">
+              <MappingFragment StoreEntitySet="BalloonDesignerDetails">
                 <ScalarProperty Name="Id" ColumnName="Id" />
-                <ScalarProperty Name="BallonDdesignerID" ColumnName="BallonDdesignerID" />
-                <ScalarProperty Name="BallonID" ColumnName="BallonID" />
+                <ScalarProperty Name="BalloonDdesignerID" ColumnName="BalloonDdesignerID" />
+                <ScalarProperty Name="BalloonID" ColumnName="BalloonID" />
                 <ScalarProperty Name="Amount" ColumnName="Amount" />
               </MappingFragment>
             </EntityTypeMapping>

@@ -13,9 +13,9 @@ namespace DAL
         {
             using (BalloonDesignShopDBEntities DB = new BalloonDesignShopDBEntities())
             {
-                if (DB.Ballons.FirstOrDefault(s => s.ProductID == id) == null)
+                if (DB.Balloons.FirstOrDefault(s => s.ProductID == id) == null)
                     return "";
-                return DB.Ballons.FirstOrDefault(s => s.ProductID == id).Color;
+                return DB.Balloons.FirstOrDefault(s => s.ProductID == id).Color;
                 
             }
         }
@@ -24,29 +24,29 @@ namespace DAL
         {
             using (BalloonDesignShopDBEntities DB = new BalloonDesignShopDBEntities())
             {
-                if (DB.Ballons.FirstOrDefault(s => s.ProductID == id) == null)
+                if (DB.Balloons.FirstOrDefault(s => s.ProductID == id) == null)
                     return "";
                 return DB.Products.First(s => s.ID == id).ProductName;
 
             }
         }
         //החזרת תיאור של עיצוב בלונים
-        public static string BallonDesignerDDB(int id)
+        public static string BalloonDesignerDDB(int id)
         {
             using (BalloonDesignShopDBEntities DB = new BalloonDesignShopDBEntities())
             {
-                if (DB.BallonDesigners.FirstOrDefault(s => s.ProductID == id) == null)
+                if (DB.BalloonDesigners.FirstOrDefault(s => s.ProductID == id) == null)
                     return "";
-                return DB.BallonDesigners.First(s => s.ProductID == id).Description;
+                return DB.BalloonDesigners.First(s => s.ProductID == id).Description;
 
             }
         }
         //החזרת שם מוצר של העיצוב בלונים
-        public static string ProductNameBallonDesignerDDB(int id)
+        public static string ProductNameBalloonDesignerDDB(int id)
         {
             using (BalloonDesignShopDBEntities DB = new BalloonDesignShopDBEntities())
             {
-                if (DB.BallonDesigners.FirstOrDefault(s => s.ProductID == id) == null)
+                if (DB.BalloonDesigners.FirstOrDefault(s => s.ProductID == id) == null)
                     return "";
                 return DB.Products.First(s => s.ID == id).ProductName;
 
@@ -338,7 +338,7 @@ namespace DAL
             }
         }
         //הסרת עובד
-        public static int DelateWorkerDB(string id)
+        public static int DeleteWorkerDB(string id)
         {
             using (BalloonDesignShopDBEntities DB = new BalloonDesignShopDBEntities())
             {
@@ -357,7 +357,7 @@ namespace DAL
             }
         }
         //הסרת לקוח
-        public static int DelateCustomerDB(string id)
+        public static int DeleteCustomerDB(string id)
         {
             using (BalloonDesignShopDBEntities DB = new BalloonDesignShopDBEntities())
             {

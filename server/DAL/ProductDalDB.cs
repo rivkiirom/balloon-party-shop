@@ -9,13 +9,13 @@ namespace DAL
     public static class ProductDalDB
     {
         //החזרת כמות הבלונים בעיצוב בלונים 
-        public static DAL.BallonDesignerDetail Selectbdd(int id,int iid)
+        public static DAL.BalloonDesignerDetail Selectbdd(int id,int iid)
         {
             using(BalloonDesignShopDBEntities DB = new BalloonDesignShopDBEntities())
             {
-                DAL.BallonDesigner n = DB.BallonDesigners.FirstOrDefault(j => j.ProductID == iid);
+                DAL.BalloonDesigner n = DB.BalloonDesigners.FirstOrDefault(j => j.ProductID == iid);
                 if (n != null) { 
-                    DAL.BallonDesignerDetail b = DB.BallonDesignerDetails.FirstOrDefault(bn => (bn.BallonID == id)&&(bn.BallonDdesignerID==n.ID));
+                    DAL.BalloonDesignerDetail b = DB.BalloonDesignerDetails.FirstOrDefault(bn => (bn.BalloonID == id)&&(bn.BalloonDdesignerID==n.ID));
                     if (b != null)
                         return b;
                 }         
@@ -23,7 +23,7 @@ namespace DAL
             }
         }
         //שליפת נתוני האב של העיצוב בלונים
-        public static DAL.Product SelectProductbd(BallonDesigner bd)
+        public static DAL.Product SelectProductbd(BalloonDesigner bd)
         {
             using (BalloonDesignShopDBEntities DB = new BalloonDesignShopDBEntities())
             {
@@ -32,7 +32,7 @@ namespace DAL
             }
         }
         //שליפת נתוני האב של  הבלונים
-        public static DAL.Product SelectProductb(Ballon b)
+        public static DAL.Product SelectProductb(Balloon b)
         {
             using (BalloonDesignShopDBEntities DB = new BalloonDesignShopDBEntities())
             {
@@ -53,14 +53,14 @@ namespace DAL
 
         }
         //הוספת מוצר עיצוב בלונים חדש
-        public static int AddBallonDesignerDB(DAL.BallonDesigner bd)
+        public static int AddBalloonDesignerDB(DAL.BalloonDesigner bd)
         {
             using (BalloonDesignShopDBEntities DB = new BalloonDesignShopDBEntities())
             {
                 bd.Product = DB.Products.Add(bd.Product);
                 DB.SaveChanges();
                 bd.ProductID = bd.Product.ID;
-                bd = DB.BallonDesigners.Add(bd);
+                bd = DB.BalloonDesigners.Add(bd);
                 DB.SaveChanges();
                 return bd.ID;
             }
@@ -76,19 +76,19 @@ namespace DAL
             }
         }
         //שליפת נתוני העיצוב בלונים
-        public static List<BallonDesigner> GetAllBallon_designerDB()
+        public static List<BalloonDesigner> GetAllBalloon_designerDB()
         {
             using (BalloonDesignShopDBEntities DB = new BalloonDesignShopDBEntities())
             {
-                return DB.BallonDesigners.ToList();
+                return DB.BalloonDesigners.ToList();
             }
         }
         //שליפת נתוני הבלונים
-        public static List<Ballon> GetAllBallonDB()
+        public static List<Balloon> GetAllBalloonDB()
         {
             using (BalloonDesignShopDBEntities DB = new BalloonDesignShopDBEntities())
             {
-                return DB.Ballons.ToList();
+                return DB.Balloons.ToList();
             }
         }
         //עדכון שההזמנה נשלחה
@@ -110,13 +110,13 @@ namespace DAL
             }
         }
         //הוספת מוצר בלון חדש
-        public static void NewBallonDB(Ballon b)
+        public static void NewBalloonDB(Balloon b)
         {
             using (BalloonDesignShopDBEntities DB = new BalloonDesignShopDBEntities())
             {
                 DB.Products.Add(b.Product);
                 b.ProductID = b.Product.ID;
-                DB.Ballons.Add(b);
+                DB.Balloons.Add(b);
                 DB.SaveChanges();            
             }
         }
@@ -125,23 +125,23 @@ namespace DAL
         {
             using (BalloonDesignShopDBEntities DB = new BalloonDesignShopDBEntities())
             {
-                if (DB.Ballons.FirstOrDefault(b => b.ProductID == productID) != null)
+                if (DB.Balloons.FirstOrDefault(b => b.ProductID == productID) != null)
                 {
-                    if (DB.Ballons.Where(s => s.ProductID == productID).First().UnitsInStock > amount)
-                        DB.Ballons.Where(s => s.ProductID == productID).First().UnitsInStock -= amount;
+                    if (DB.Balloons.Where(s => s.ProductID == productID).First().UnitsInStock > amount)
+                        DB.Balloons.Where(s => s.ProductID == productID).First().UnitsInStock -= amount;
                     else
                         return 0;
                 }
                 else
                 {
-                    BallonDesigner bl = DB.BallonDesigners.Where(c => c.ProductID == productID).First();
-                    List<BallonDesignerDetail> b = DB.BallonDesignerDetails.Where(d => d.BallonDdesignerID == bl.ID).ToList();
+                    BalloonDesigner bl = DB.BalloonDesigners.Where(c => c.ProductID == productID).First();
+                    List<BalloonDesignerDetail> b = DB.BalloonDesignerDetails.Where(d => d.BalloonDdesignerID == bl.ID).ToList();
                     //עדכון המלאי 
                     for (int i = 0; i < b.ToList().Count(); i++)
                     {
-                        int productid = b[i].BallonID;
-                        if (DB.Ballons.Where(s => s.ID == productid).First().UnitsInStock > (b[i].Amount*amount))
-                            DB.Ballons.Where(x => x.ID == productid).First().UnitsInStock -= (b[i].Amount * amount);
+                        int productid = b[i].BalloonID;
+                        if (DB.Balloons.Where(s => s.ID == productid).First().UnitsInStock > (b[i].Amount*amount))
+                            DB.Balloons.Where(x => x.ID == productid).First().UnitsInStock -= (b[i].Amount * amount);
                         else
                             return 0;
                     }
@@ -161,26 +161,26 @@ namespace DAL
             }
         }
         //עדכון טבלת רשימת הבלונים של העיצוב
-        public static int NewBallonDesignerDetailsDB(BallonDesignerDetail bd)
+        public static int NewBalloonDesignerDetailsDB(BalloonDesignerDetail bd)
         {
             using (BalloonDesignShopDBEntities DB = new BalloonDesignShopDBEntities())
             {
-                DB.BallonDesignerDetails.Add(bd);
+                DB.BalloonDesignerDetails.Add(bd);
                 DB.SaveChanges();
-                return DB.BallonDesigners.ToList().Count;
+                return DB.BalloonDesigners.ToList().Count;
             }
         }
         //לעדכון עיצוב בלונים
-        public static int UpdateBallonDesignerDetailsDB(BallonDesignerDetail bd)
+        public static int UpdateBalloonDesignerDetailsDB(BalloonDesignerDetail bd)
         {
             using (BalloonDesignShopDBEntities DB = new BalloonDesignShopDBEntities())
             {
                 if (bd != null)
                 {
-                    if (DB.BallonDesignerDetails.FirstOrDefault(n => n.BallonID == bd.BallonID) != null)
+                    if (DB.BalloonDesignerDetails.FirstOrDefault(n => n.BalloonID == bd.BalloonID) != null)
                     {
-                        DB.BallonDesignerDetails.First(n => n.BallonID == bd.BallonID).BallonID = bd.BallonID;
-                        DB.BallonDesignerDetails.First(n => n.BallonID == bd.BallonID).Amount = bd.Amount;
+                        DB.BalloonDesignerDetails.First(n => n.BalloonID == bd.BalloonID).BalloonID = bd.BalloonID;
+                        DB.BalloonDesignerDetails.First(n => n.BalloonID == bd.BalloonID).Amount = bd.Amount;
                     }
                     DB.SaveChanges();
                 return 1;
@@ -189,12 +189,12 @@ namespace DAL
             }
         }
         //הסרת מוצר
-        public static int SubNewBallonDB(int ProductID)
+        public static int SubNewBalloonDB(int ProductID)
         {
             using (BalloonDesignShopDBEntities DB = new BalloonDesignShopDBEntities())
             {
-                DAL.Ballon b = searchBaloonDB(ProductID);
-                DAL.BallonDesigner bd = searchBaloondesignerDB(ProductID);
+                DAL.Balloon b = searchBaloonDB(ProductID);
+                DAL.BalloonDesigner bd = searchBaloondesignerDB(ProductID);
                 Product p;
                 //אם זה בלון
                 if (b != null)
@@ -203,10 +203,10 @@ namespace DAL
                     if (DB.OrdersDetails.FirstOrDefault(g => g.ProductID == ProductID) != null)
                         return -1;
                   
-                    b = DB.Ballons.Where(n => n.ProductID == ProductID).FirstOrDefault();
-                    if (DB.BallonDesignerDetails.FirstOrDefault(f => f.BallonID == b.ID) != null)
+                    b = DB.Balloons.Where(n => n.ProductID == ProductID).FirstOrDefault();
+                    if (DB.BalloonDesignerDetails.FirstOrDefault(f => f.BalloonID == b.ID) != null)
                         return -2;
-                    b = DB.Ballons.Remove(b);
+                    b = DB.Balloons.Remove(b);
                     DB.SaveChanges();  
                     DB.Products.Remove(p);
                     DB.SaveChanges();
@@ -221,13 +221,13 @@ namespace DAL
                     if (DB.OrdersDetails.FirstOrDefault(g => g.ProductID == ProductID) != null)
                         return -1;
                  
-                    bd = DB.BallonDesigners.Where(n => n.ProductID == ProductID).First();
-                    bd = DB.BallonDesigners.Remove(bd);
-                    foreach(DAL.BallonDesignerDetail item in DB.BallonDesignerDetails)
+                    bd = DB.BalloonDesigners.Where(n => n.ProductID == ProductID).First();
+                    bd = DB.BalloonDesigners.Remove(bd);
+                    foreach(DAL.BalloonDesignerDetail item in DB.BalloonDesignerDetails)
                     {
-                        if (item.BallonDdesignerID == bd.ID)
+                        if (item.BalloonDdesignerID == bd.ID)
                         {
-                            DB.BallonDesignerDetails.Remove(item);
+                            DB.BalloonDesignerDetails.Remove(item);
                         }
                     }                 
                     DB.SaveChanges();
@@ -240,11 +240,11 @@ namespace DAL
             }
         }
         //חיפוש בלון
-        public static DAL.Ballon searchBaloonDB(int ProductID)
+        public static DAL.Balloon searchBaloonDB(int ProductID)
         {
             using (BalloonDesignShopDBEntities DB = new BalloonDesignShopDBEntities())
             {
-                foreach (DAL.Ballon item in DB.Ballons)
+                foreach (DAL.Balloon item in DB.Balloons)
                 {
                     if (item.ProductID == ProductID)
                     {
@@ -255,11 +255,11 @@ namespace DAL
             }
         }
         //חיפוש עיצוב בלונים
-        public static DAL.BallonDesigner searchBaloondesignerDB(int ProductID)
+        public static DAL.BalloonDesigner searchBaloondesignerDB(int ProductID)
         {
             using (BalloonDesignShopDBEntities DB = new BalloonDesignShopDBEntities())
             {
-                foreach (DAL.BallonDesigner item in DB.BallonDesigners.Include("BallonDesignerDetails").Include("Product"))
+                foreach (DAL.BalloonDesigner item in DB.BalloonDesigners.Include("BalloonDesignerDetails").Include("Product"))
                 {
                     if (item.ProductID == ProductID)
                     {
@@ -327,35 +327,35 @@ namespace DAL
             }
         }
         //עדכון פרטי  בלונים
-        public static void UpdateBallonDB(DAL.Ballon ballon)
+        public static void UpdateBalloonDB(DAL.Balloon balloon)
         {
             using (BalloonDesignShopDBEntities DB = new BalloonDesignShopDBEntities())
             {
-                DAL.Ballon b = DB.Ballons.First(i => i.ProductID == ballon.ProductID);
+                DAL.Balloon b = DB.Balloons.First(i => i.ProductID == balloon.ProductID);
                 if (b != null)
                 {
-                    DB.Products.First(n => n.ID == b.ProductID).Size = ballon.Product.Size;
-                    DB.Products.First(n => n.ID == b.ProductID).Price = ballon.Product.Price;
-                    DB.Products.First(n => n.ID == b.ProductID).ProductName = ballon.Product.ProductName;
-                    DB.Ballons.First(n => n.ProductID == b.ProductID).Color = ballon.Color;
-                    DB.Ballons.First(n => n.ProductID == b.ProductID).UnitsInStock = ballon.UnitsInStock;
+                    DB.Products.First(n => n.ID == b.ProductID).Size = balloon.Product.Size;
+                    DB.Products.First(n => n.ID == b.ProductID).Price = balloon.Product.Price;
+                    DB.Products.First(n => n.ID == b.ProductID).ProductName = balloon.Product.ProductName;
+                    DB.Balloons.First(n => n.ProductID == b.ProductID).Color = balloon.Color;
+                    DB.Balloons.First(n => n.ProductID == b.ProductID).UnitsInStock = balloon.UnitsInStock;
                     DB.SaveChanges();
                 }
             }
         }
         //עדכון פרטי עיצוב בלונים
-        public static void UpdateBallonDesignerDB(DAL.BallonDesigner ballonDesigner)
+        public static void UpdateBalloonDesignerDB(DAL.BalloonDesigner balloonDesigner)
         {
             using (BalloonDesignShopDBEntities DB = new BalloonDesignShopDBEntities())
             {
-                DAL.BallonDesigner bd = DB.BallonDesigners.FirstOrDefault(i => i.ProductID == ballonDesigner.ProductID);
+                DAL.BalloonDesigner bd = DB.BalloonDesigners.FirstOrDefault(i => i.ProductID == balloonDesigner.ProductID);
                 if (bd != null)
                 {
-                    DB.Products.First(n => n.ID == bd.ProductID).Size = ballonDesigner.Product.Size;
-                    DB.Products.First(n => n.ID == bd.ProductID).Price = ballonDesigner.Product.Price;
-                    DB.Products.First(n => n.ID == bd.ProductID).ProductName = ballonDesigner.Product.ProductName;
-                    DB.BallonDesigners.First(n => n.ProductID == bd.ProductID).EventType = ballonDesigner.EventType;
-                    DB.BallonDesigners.First(n => n.ProductID == bd.ProductID).Description = ballonDesigner.Description;
+                    DB.Products.First(n => n.ID == bd.ProductID).Size = balloonDesigner.Product.Size;
+                    DB.Products.First(n => n.ID == bd.ProductID).Price = balloonDesigner.Product.Price;
+                    DB.Products.First(n => n.ID == bd.ProductID).ProductName = balloonDesigner.Product.ProductName;
+                    DB.BalloonDesigners.First(n => n.ProductID == bd.ProductID).EventType = balloonDesigner.EventType;
+                    DB.BalloonDesigners.First(n => n.ProductID == bd.ProductID).Description = balloonDesigner.Description;
                     DB.SaveChanges();
                 }
             }

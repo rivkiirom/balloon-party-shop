@@ -14,7 +14,7 @@ function sendRequestnewWorker() {
   let req = new XMLHttpRequest();
   //פתיחת קריאה חדשה - סוג וכתובת
   //הסיסמה נשלחת בגוף הבקשה (POST) ולא בכתובת
-  req.open('post', 'https://localhost:44321/api/worker/AddNewWorker', true);
+  req.open('post', API_URL + '/worker/AddNewWorker', true);
   req.setRequestHeader('Content-Type', 'application/json');
   //שליחת הבקשה
   req.send(JSON.stringify({
@@ -45,7 +45,7 @@ function sendRequestnewWorker() {
 function GetAllWorker() {
   document.getElementById('odiv12').innerHTML = "";
   let req = new XMLHttpRequest()
-  req.open('get', 'https://localhost:44321/api/worker/GetAllWorker/', true)
+  req.open('get', API_URL + '/worker/GetAllWorker/', true)
   req.send()
   req.onload = function () {
 
@@ -181,7 +181,7 @@ function GetSalaryOfWorker() {
 
   let req = new XMLHttpRequest()
   let workerid = localStorage.getItem("id");
-  req.open('get', ' https://localhost:44321/api/worker/GetSalaryWorker/' + workerid, true)
+  req.open('get', API_URL + '/worker/GetSalaryWorker/' + workerid, true)
   req.send()
   req.onload = function () {
 
@@ -234,7 +234,7 @@ function GetSalaryOfORKER() {
 //קבלת כל ההזמנות
 function GetAllOrder() {
   let req = new XMLHttpRequest()
-  req.open('get', 'https://localhost:44321/api/Order/GetAllOrder/', true)
+  req.open('get', API_URL + '/Order/GetAllOrder/', true)
   req.send()
   req.onload = function () {
 
@@ -288,7 +288,7 @@ function GetAllOrder() {
 //מעדכנת בC# שההזמנה נשלחה
 function udateSent(id) {
   let req = new XMLHttpRequest()
-  req.open('get', 'https://localhost:44321/api/Order/GetUpdateSent/' + id, true)
+  req.open('get', API_URL + '/Order/GetUpdateSent/' + id, true)
   req.send()
   req.onload = function () {
     window.location.href = "salary.html";
@@ -304,7 +304,7 @@ function GetSalary() {
 
   let req = new XMLHttpRequest();
   //פתיחת קריאה חדשה - סוג וכתובת
-  req.open('get', 'https://localhost:44321/api/worker/GetEnterSalaryOfWorker/' + id + '/' + hour, true);
+  req.open('get', API_URL + '/worker/GetEnterSalaryOfWorker/' + id + '/' + hour, true);
   //שליחת הבקשה
   req.send();
   //req.responseText קבלת התשובה למשתנה
@@ -317,7 +317,7 @@ function GetSalary() {
 function GetWorker() {
   let id = localStorage.getItem('id');
   let req = new XMLHttpRequest();
-  req.open('get', 'https://localhost:44321/api/worker/GetWorker/' + id, true)
+  req.open('get', API_URL + '/worker/GetWorker/' + id, true)
 
   req.send();
   req.onload = function () {
@@ -381,7 +381,7 @@ function UpdateWorker() {
     let req = new XMLHttpRequest();
     //פתיחת קריאה חדשה - סוג וכתובת                                                                                                                                                 
     //הסיסמה נשלחת בגוף הבקשה (POST) ולא בכתובת
-    req.open('post', 'https://localhost:44321/api/worker/UpdateWorker', true);
+    req.open('post', API_URL + '/worker/UpdateWorker', true);
     req.setRequestHeader('Content-Type', 'application/json');
     //שליחת הבקשה
     req.send(JSON.stringify({
@@ -409,13 +409,13 @@ function UpdateWorker() {
   }
 }
 //הסרת עובד
-function GetDelateWorker() {
+function GetDeleteWorker() {
   let id = document.querySelector("#idd").value;
 
   //יצירת קריאה ח  
   let req = new XMLHttpRequest();
   //פתיחת קריאה חדשה - סוג וכתובת                                                                                                                                                 
-  req.open('get', 'https://localhost:44321/api/worker/GetDelateWorker/' + id, true);
+  req.open('get', API_URL + '/worker/GetDeleteWorker/' + id, true);
   //שליחת הבקשה
   req.send();
   //req.responseText קבלת התשובה למשתנה
