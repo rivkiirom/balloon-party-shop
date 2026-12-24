@@ -188,8 +188,6 @@ function GetSalaryOfWorker() {
     if (arr[1] == "theirDelivery") {
       OrderList()
     }
-    // users = JSON.parse(req.response);
-    // console.log(users);
 
     let table = document.createElement('table')
     table.setAttribute('class', 'table table-dark table-bordered table-hover')
@@ -264,7 +262,6 @@ function GetAllOrder() {
         let d1 = document.createElement('td');
         if (key == "IsSent") {
           let checkbox = document.createElement("INPUT");
-          // checkbox.setAttribute(Id,"c"+i);
           checkbox.type = "checkbox";
           checkbox.addEventListener('click', () => {
             udateSent(users[i].ID)

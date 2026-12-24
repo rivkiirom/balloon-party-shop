@@ -182,7 +182,6 @@ function UpdateCustomer() {
         document.querySelector("#l").value = users.LastName;
         document.querySelector("#a").value = users.Address;
         document.querySelector("#c").value = users.City;
-        //document.querySelector("#b").value = users.BirthDate.substring(0,10);
         document.querySelector("#pp").value = users.Phone;
         document.querySelector("#g").value = users.Gmail;
       }
@@ -261,7 +260,6 @@ function sendUpdatecustomer() {
 //הסרת לקוח
 function GetDelateCustomer1() {
   let id = document.querySelector("#idcc").value;
-  //  if(id==null)
   //  alert("אנא התחבר ולאחר מכן נסה שוב!")
   //יצירת קריאה ח  
   let req = new XMLHttpRequest();

@@ -78,7 +78,6 @@ function GetAllBalloon_designer() {
 function GetAllBalloond() {
   let req = new XMLHttpRequest()
   let id = localStorage.getItem('productid');
-  // document.querySelector("#odiv") = "";
   req.open('get', 'https://localhost:44321/api/order/GetAllBalloond/' + id, true)
   req.send()
   req.onload = function () {
@@ -148,7 +147,6 @@ function GetAllBalloond() {
       r.appendChild(d1)
 
       d1 = document.createElement('td');
-      //d1.innerHTML = users[i].Color;
       d1.style.backgroundColor = users[i].Color;
       r.appendChild(d1)
 
@@ -167,7 +165,6 @@ function GetAllBalloond() {
 function GetAllBalloon() {
   let req = new XMLHttpRequest()
   let id = localStorage.getItem('productid');
-  // document.querySelector("#odiv") = "";
   req.open('get', 'https://localhost:44321/api/order/GetAllBalloon/', true)
   req.send()
   req.onload = function () {
@@ -238,7 +235,6 @@ function GetAllBalloon() {
 
       d1 = document.createElement('td');
       d1.style.backgroundColor = users[i].Color;
-      // 00
       r.appendChild(d1)
 
       d1 = document.createElement('INPUT');
@@ -283,12 +279,10 @@ function sendRequestorder() {
     //הדפסת התשובה על המסך
     if (req.responseText == "0")
       alert("ההזמנה לא בוצעה אין מספיק במלאי!")
-    //document.getElementById("r").innerHTML = 
     if (req.response != 0 && customerID != null) {
       GetPromotional();
       alert("ההזמנה בוצעה בהצלחה !")
     }
-    //document.getElementById("r").innerHTML = 
     window.location.href = "index.html"
   }
 }
@@ -348,7 +342,6 @@ function newBallon() {
   //req.responseText קבלת התשובה למשתנה
   req.onload = function () {
     //הדפסת התשובה על המסך
-    // console.log(req.response);
     alert("The product has been successfully added!")
     window.location.href = "manager.html"
   }
@@ -401,7 +394,6 @@ function Subproduct() {
       let r = document.createElement('tr');
       //עמודות תוכן
       let checkbox = document.createElement("INPUT");
-      // checkbox.setAttribute(Id,"c"+i);
       checkbox.type = "checkbox";
       checkbox.addEventListener('click', () => {
         SubBallon(users[i].ID)

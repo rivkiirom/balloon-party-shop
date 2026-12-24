@@ -75,7 +75,6 @@
     }
   
     .image {
-    /* opacity: 1; */
     display: block; /* שיהיה אחד אחרי השני מחובר */
      width: 100%;
      height: auto; 
@@ -85,7 +84,6 @@
  
     .middle {  /* הכיתוב מעל התמונה */
     padding-top: 10px;
-    /* transition: .5s ease; */
     opacity: 0; /* שהכיתוב לא ישאר */
     position: absolute;/* שיהיה אחד מעל השני */
     top: 50%;
@@ -102,7 +100,6 @@
 
 #conntactt{/* עיצוב בלונים*/
   border-radius: 40px;
-  /* border: 2px solid rgb(158, 94, 34); */
   width: 25%;
   padding: 20px 20px 20px 20px;
   margin: 20px 40% 20px ;
@@ -194,7 +191,6 @@
 #yy{
   padding-right: 800px;
   border-radius: 50px;
-  /* border :2px solid red; */
 }
 #gj{
   text-align: center;

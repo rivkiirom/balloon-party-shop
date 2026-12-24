@@ -22,6 +22,5 @@ namespace DAL
         public UserDal()
         {
         }
-        //public static UserDal ConvertUserToDAL()
     }
 }

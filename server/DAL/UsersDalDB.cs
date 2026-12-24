@@ -171,21 +171,7 @@ namespace DAL
                 if (p != null)
                     return p.Id + " 3";
 
-                //                    foreach (DAL.Worker item in DB.Workers)
-                //{
-                //    if (item.Person.Password == password && item.Person.FirstName == firstName && item.Person.LastName == lastName)
 
-                //}
-                //foreach (DAL.Customer item in DB.Customers)
-                //{
-                //    if (item.Person.Password == password && item.Person.FirstName == firstName && item.Person.LastName == lastName)
-                //        return item.Id + " 2";
-                //} 
-                //    foreach (DAL.Person item in DB.People)
-                //{
-                //    if (item.Password == password && item.FirstName == firstName && item.LastName == lastName)
-                //        return item.Id + " 3";
-                //}       
                 return " 0";
             }
         }

@@ -143,8 +143,6 @@ namespace BLL
         //עדכוןפרטי העובד
         public static int UpdateWorker(DTO.Worker worker)
         {
-            //DTO.Worker worker1 = WorkerID(id);
-            //    worker.PersonId = worker1.PersonId;
             DAL.Worker wDAL = DTO.Worker.ConvertUserToDAL(worker);
           return UsersDalDB.UpdateWorkerDB(wDAL);
         }

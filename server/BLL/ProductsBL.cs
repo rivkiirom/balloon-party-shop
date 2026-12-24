@@ -143,7 +143,6 @@ namespace BLL
         public static DTO.Ballon_designer BallonDesignerID(string id)
         {
             DAL.BallonDesigner bDAL = ProductDalDB.searchBaloondesignerDB(int.Parse(id));
-            //DAL.Product p = DAL.ProductDalDB.SelectProductbd(bDAL);
             DTO.Ballon_designer n=DTO.Ballon_designer.ConvertballonDesignerToDTO(bDAL);
             return n;
         }

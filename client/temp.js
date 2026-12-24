@@ -26,7 +26,6 @@ function sendRequest() {
         alert("hello to " + name + " " + lastname);
         window.location.href = "worker.html"
 
-        //document.getElementById("namew").innerHTML = 
       }
       else
         if (arr[1] == "2") {
@@ -43,7 +42,6 @@ function sendRequest() {
             alert("המשתמש לא קיים במאגר!")
             window.location.href = "index.html"
           }
-      //   document.getElementById("res").innerHTML = 
     }
   }
 }
